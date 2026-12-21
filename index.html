@@ -488,6 +488,21 @@ svg.nl g:focus{outline:none}svg.nl g:focus-visible line{stroke:#2f6fe4;stroke-wi
 .sg.on{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 14%,var(--card));box-shadow:0 4px 0 var(--gc)}
 @supports not (background:color-mix(in srgb,red 10%,white)){.sg.on{background:var(--soft)}}
 @media(max-width:520px){.sg{padding:8px 4px}.sg b{font-size:15px}.sg small{font-size:11px}}
+/* ===== đề cương ===== */
+.dcfig{display:block;width:100%;height:auto;margin:10px auto;color:var(--ink)}
+.dclist{display:grid;gap:14px}
+.dci{padding:16px}.dch{display:flex;gap:12px;align-items:center}.dch h3{margin:0;font-size:20px}.dch small{color:var(--mute);font-weight:700;font-size:14px}
+.dcn{flex:none;width:46px;height:46px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;font:800 24px "Baloo 2",Nunito,sans-serif}
+.dci ul{margin:10px 0;padding-left:20px;font-weight:700;font-size:15px}.dci li span{color:var(--mute)}
+.dcent{border-color:var(--blue)}.dcent .go{color:var(--blue)}
+.dcsrc{margin:-6px 0 10px;color:var(--mute);font-weight:700}
+.dcsec{padding:16px;margin:0 0 14px}.dcsec h2{margin:0;font-size:20px;color:var(--blue)}.dcsec h2 span{color:var(--mute);font-size:16px}.dcnote{margin:2px 0 8px;color:var(--mute);font-style:italic;font-size:15px}
+.dcq{border-top:2px dashed var(--line);padding:12px 0 4px}.dcq .bqq{font-size:17px;line-height:1.55}
+.dco{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 14px;font-size:16px}
+.dcy{padding:6px 0 2px 12px;border-left:4px solid var(--line);margin:6px 0;font-size:16px}
+.dca{margin:6px 0 4px}.dca summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px;padding:4px 0}.dca .sol{margin-top:6px;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px}.dca .xckl{margin:6px 0}
+.dca table.t,.dcq table.t,.qbox table.t,.xctx table.t{margin:8px 0}
+@media print{.dca summary{display:none}}
 
 </style></head><body>
 <p style="padding:40px;text-align:center;font:700 18px sans-serif">Đang mở Học cùng Huyền Linh…</p>
@@ -541,7 +556,7 @@ function cleanDB(o){if(!isObj(o)||!Array.isArray(o.profiles))return null;const i
    xp:numOr(p.xp),streak:numOr(p.streak),last:typeof p.last==='string'?p.last.slice(0,10):'',fixed:numOr(p.fixed),
    les,wrong:Array.isArray(p.wrong)?p.wrong.filter(w=>{try{return isObj(w)&&typeof w.k==='string'&&validQ(w.q)&&!(cv<CV&&staleQ(w.q))}catch(e){return false}}).slice(-200):[],
    badges:obj(p.badges),games:obj(p.games),tour:obj(p.tour),
-   exams:Array.isArray(p.exams)?p.exams.filter(x=>isObj(x)&&/^(toan|van|anh|khtn|lsdl)$/.test(x.s)&&(x.m===20||x.m===45)&&typeof x.sc==='number'&&x.sc>=0&&x.sc<=10&&typeof x.d==='string').map(x=>({s:x.s,m:x.m,sc:x.sc,d:x.d.slice(0,10)})).slice(-60):[]}}catch(e){return null}}).filter(Boolean);
+   exams:Array.isArray(p.exams)?p.exams.filter(x=>isObj(x)&&(/^(toan|van|anh|khtn|lsdl)$/.test(x.s)&&(x.m===20||x.m===45)||/^dc:[a-z0-9]{1,20}$/.test(x.s)&&Number.isInteger(x.m)&&x.m>0&&x.m<=180)&&typeof x.sc==='number'&&x.sc>=0&&x.sc<=10&&typeof x.d==='string').map(x=>({s:x.s,m:x.m,sc:x.sc,d:x.d.slice(0,10)})).slice(-60):[]}}catch(e){return null}}).filter(Boolean);
  const set=isObj(o.set)?o.set:{};
  return {v:1,cv:CV,profiles,cur:typeof o.cur==='string'&&profiles.some(p=>p.id===o.cur)?o.cur:null,set:{music:set.music!==false,sfx:set.sfx!==false}}}
 let DB={v:1,cv:CV,profiles:[],cur:null,set:{music:true,sfx:true}};
@@ -8283,7 +8298,7 @@ function runTour(all,done){
 
 /* ===== Trang hướng dẫn (nút ?) ===== */
 const HSTEPS=[['Học bài','Đọc thẻ kiến thức, thuộc khung Ghi nhớ'],['Kiểm tra nhanh','3 câu cuối phần Học bài'],['Trò chơi','Ôn bài bằng trò chơi'],['Luyện tập','15 câu để nhận tới 3 sao'],['Đấu Sói xám','Thử thách cuối chương']];
-const HFAQ=[['Môn Lịch sử và Địa lí','Có đủ cả năm: <b>Lịch sử</b> 5 chương (Bài 1 – 20) và <b>Địa lí</b> Bài mở đầu + 7 chương (Bài 1 – 30). Bấm tab để chọn phân môn. Có trò chơi trục thời gian, thế kỉ, toạ độ, tỉ lệ bản đồ, giờ thế giới, biểu đồ khí hậu… Thi thử cuối kì I gồm Lịch sử Bài 1 – 12 và Địa lí Bài mở đầu – Bài 13, có câu Đúng/Sai theo tư liệu và tự luận tự chấm.'],['Môn Khoa học tự nhiên','Có đủ 10 chương (55 bài) của sách KHTN 6. Chương I (Mở đầu: an toàn, kính lúp, kính hiển vi, đo lường) dùng chung — nên học trước. Các chương còn lại chia thành 3 phân môn, bấm để chọn: <b>Hoá học</b> (Chương II–IV), <b>Sinh học</b> (V–VII), <b>Vật lí</b> (VIII–X). Có trò chơi đọc thước, cân, nhiệt kế, mũi tên lực, pha Mặt Trăng, gọi tên bộ phận kính hiển vi và tế bào.'],['Thi thử cuối kì','Ở trang chủ hoặc trang môn học, bấm <b>Thi thử cuối học kì I</b>. Có đề 20 phút và đề 45 phút, mỗi lần là một đề mới; nội dung cả học kì, phần nửa sau kì nhiều câu hơn. Trong lúc thi không có gợi ý; em được chuyển qua lại giữa các câu, bấm 🚩 để đánh dấu, hết giờ bài tự nộp. Nộp xong em xem điểm, phần còn yếu và lời giải. Phần Viết của Ngữ văn em làm ra giấy rồi tự chấm theo bảng tiêu chí; bài nghe Tiếng Anh do máy đọc, nghe tối đa 3 lượt.'],['Điểm XP','Mỗi câu trả lời đúng được cộng điểm. Đúng ngay lần đầu được nhiều điểm hơn.'],['Sao','Mỗi câu đúng ngay được 1 điểm, đúng sau gợi ý được ½ điểm. Luyện tập đạt từ 9/15 điểm được 1 sao, 12 điểm được 2 sao, 14 điểm trở lên được 3 sao.'],['Gợi ý khi sai','Sai lần đầu, dê con gợi ý để em thử lại một lần. Nếu bí, bấm <b>Xem cách giải</b> để xem đáp án và cách làm ngay (câu đó tính là sai). Cuối bài luyện tập, bấm <b>Xem lại lời giải</b> để đọc lại cách làm các câu chưa đúng trước khi làm lượt mới.'],['Ôn câu làm sai','Câu nào em từng làm sai sẽ hiện ở trang chủ để em làm lại cho nhớ.'],['Sổ tay chương','Ở bản đồ chương, gom tất cả điều cần nhớ và bẫy thường gặp của cả chương.'],['Huy hiệu','Học đều mỗi ngày, đạt 3 sao, thắng Sói xám… sẽ nhận huy hiệu.'],['Sao lưu','Bấm vào tên của em → Sao lưu / khôi phục để chuyển tiến độ sang máy khác.']];
+const HFAQ=[['Đề cương ôn tập','Ở trang chủ (hoặc trong trang môn Toán) bấm <b>Đề cương ôn tập</b>: có các đề trong đề cương ôn thi học kì I của lớp. Mỗi đề em có thể <b>làm bài 90 phút</b> như thi thật (phần tự luận làm ra giấy rồi tự chấm theo biểu điểm) hoặc <b>xem đề và đáp án</b> kèm lời giải chi tiết.'],['Môn Lịch sử và Địa lí','Có đủ cả năm: <b>Lịch sử</b> 5 chương (Bài 1 – 20) và <b>Địa lí</b> Bài mở đầu + 7 chương (Bài 1 – 30). Bấm tab để chọn phân môn. Có trò chơi trục thời gian, thế kỉ, toạ độ, tỉ lệ bản đồ, giờ thế giới, biểu đồ khí hậu… Thi thử cuối kì I gồm Lịch sử Bài 1 – 12 và Địa lí Bài mở đầu – Bài 13, có câu Đúng/Sai theo tư liệu và tự luận tự chấm.'],['Môn Khoa học tự nhiên','Có đủ 10 chương (55 bài) của sách KHTN 6. Chương I (Mở đầu: an toàn, kính lúp, kính hiển vi, đo lường) dùng chung — nên học trước. Các chương còn lại chia thành 3 phân môn, bấm để chọn: <b>Hoá học</b> (Chương II–IV), <b>Sinh học</b> (V–VII), <b>Vật lí</b> (VIII–X). Có trò chơi đọc thước, cân, nhiệt kế, mũi tên lực, pha Mặt Trăng, gọi tên bộ phận kính hiển vi và tế bào.'],['Thi thử cuối kì','Ở trang chủ hoặc trang môn học, bấm <b>Thi thử cuối học kì I</b>. Có đề 20 phút và đề 45 phút, mỗi lần là một đề mới; nội dung cả học kì, phần nửa sau kì nhiều câu hơn. Trong lúc thi không có gợi ý; em được chuyển qua lại giữa các câu, bấm 🚩 để đánh dấu, hết giờ bài tự nộp. Nộp xong em xem điểm, phần còn yếu và lời giải. Phần Viết của Ngữ văn em làm ra giấy rồi tự chấm theo bảng tiêu chí; bài nghe Tiếng Anh do máy đọc, nghe tối đa 3 lượt.'],['Điểm XP','Mỗi câu trả lời đúng được cộng điểm. Đúng ngay lần đầu được nhiều điểm hơn.'],['Sao','Mỗi câu đúng ngay được 1 điểm, đúng sau gợi ý được ½ điểm. Luyện tập đạt từ 9/15 điểm được 1 sao, 12 điểm được 2 sao, 14 điểm trở lên được 3 sao.'],['Gợi ý khi sai','Sai lần đầu, dê con gợi ý để em thử lại một lần. Nếu bí, bấm <b>Xem cách giải</b> để xem đáp án và cách làm ngay (câu đó tính là sai). Cuối bài luyện tập, bấm <b>Xem lại lời giải</b> để đọc lại cách làm các câu chưa đúng trước khi làm lượt mới.'],['Ôn câu làm sai','Câu nào em từng làm sai sẽ hiện ở trang chủ để em làm lại cho nhớ.'],['Sổ tay chương','Ở bản đồ chương, gom tất cả điều cần nhớ và bẫy thường gặp của cả chương.'],['Huy hiệu','Học đều mỗi ngày, đạt 3 sao, thắng Sói xám… sẽ nhận huy hiệu.'],['Sao lưu','Bấm vào tên của em → Sao lưu / khôi phục để chuyển tiến độ sang máy khác.']];
 function helpModal(){const can=TOURS[V.name]&&(V.name!=='quiz'||(QZ&&QZ.mode!=='boss'&&QZ.mode!=='review'));
  modal(`<h2>Hướng dẫn</h2><p style="margin:0 0 12px;font-weight:700;color:var(--mute)">Học mỗi bài theo 5 bước:</p>
 <div class="hsteps">${HSTEPS.map((s,i)=>`<div class="hs"><span class="n">${i+1}</span><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>
@@ -8380,6 +8395,8 @@ ${due?`<button class="card rev" id="rv">${goat('wow','').replace('<svg','<svg st
 <div class="subs">${SUBJECTS.map(s=>{const n=allLessons(s.id).length,pc=n?Math.round(subjStars(s.id)/(3*n)*100):0;return `<button class="card sub ${s.soon?'lock':''}" data-s="${s.id}"><div class="pic" style="background:${s.color}">${s.glyph}</div><div class="bd"><h3>${s.name}</h3><p>${s.desc}</p>${s.soon?'<span class="tag">Sắp có</span>':`<div class="bar"><i style="width:${pc}%"></i></div>`}</div></button>`}).join('')}</div>
 <h2 class="sec">Thi thử cuối học kì I</h2>
 <div class="card xhome"><p>Sắp thi cuối kì? Làm thử một đề <b>20 phút</b> hoặc <b>45 phút</b> để xem em đã sẵn sàng chưa!</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SUBJECTS.filter(s=>EXAM[s.id]&&!s.soon).map(s=>`<button class="btn gh sm" data-xs="${s.id}"><span style="color:${s.color}" aria-hidden="true">●</span> ${s.name}</button>`).join('')}</div></div>
+${Object.keys(DC).length?`<h2 class="sec">Đề cương ôn tập</h2>
+<div class="card xhome"><p>Các đề trong <b>đề cương ôn thi học kì I</b> của lớp — làm bài tính giờ như thi thật hoặc xem đáp án, lời giải chi tiết.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SUBJECTS.filter(s=>DC[s.id]&&DC[s.id].length).map(s=>`<button class="btn gh sm" data-dch="${s.id}"><span style="color:${s.color}" aria-hidden="true">●</span> ${s.name} <small>(${DC[s.id].length} đề)</small></button>`).join('')}</div></div>`:''}
 <h2 class="sec">Huy hiệu</h2>
 <div class="badges">${BADGES.map(b=>`<div class="card bd1 ${p.badges[b.id]?'':'no'}">${medal(b.c,b.g)}<span>${b.name}<small>${b.d}</small></span></div>`).join('')}</div>
 <p class="foot">Nội dung bám theo SGK Toán 6, Ngữ văn 6 (Kết nối tri thức với cuộc sống) và Tiếng Anh 6 Global Success, có bổ sung bài tập mở rộng.</p>`;
@@ -8394,7 +8411,7 @@ function subjGroups(s,p){if(!s.groups)return '';const g=V.grp||(()=>{try{return 
 S.subject=m=>{const s=SUBJECTS.find(x=>x.id===V.sid),p=P();const gtabs=subjGroups(s,p);
  const show=(c)=>!s.groups||!c.grp||c.grp===V.grp;
  m.innerHTML=`${backBtn('Trang chủ')}<div class="lh"><h1>${s.name} 6 – ${s.book||'Tập một'}</h1>${s.note?`<p style="margin:-6px 0 14px;font-weight:700;color:var(--mute);width:100%">${s.note}</p>`:''}</div>
-${exEntry(s.id)}${s.chapters.map((c,ci)=>!s.groups||!c.grp?chapHTML(c,ci):'').join('')}${gtabs}${s.chapters.map((c,ci)=>s.groups&&c.grp&&show(c)?chapHTML(c,ci):'').join('')}`;
+${exEntry(s.id)}${dcEntry(s.id)}${s.chapters.map((c,ci)=>!s.groups||!c.grp?chapHTML(c,ci):'').join('')}${gtabs}${s.chapters.map((c,ci)=>s.groups&&c.grp&&show(c)?chapHTML(c,ci):'').join('')}`;
  $$('.sg',m).forEach(b=>b.onclick=()=>{SFX.play('pop');V.grp=b.dataset.g;try{sessionStorage.setItem('hhl-grp-'+s.id,V.grp)}catch(e){}render();const t=$('.sgrp');if(t)t.scrollIntoView({block:'start'})});
  function chapHTML(c,ci){return `<div class="card chap"><div class="hd"><span class="n">${c.n}</span><b>${c.label||'Chương '+c.n}. ${c.title}</b>${c.soon?'<span class="tag" style="margin-left:auto">Sắp có</span>':`<button class="btn gh sm" data-nb="${ci}" style="margin-left:auto">Sổ tay ${c.word||(c.label?'bài':'chương')}</button>`}</div>
 ${c.soon?'':`<div class="path">${c.lessons.map(l=>{const ls=LESSONS[l],st=(p.les[l]||{}).stars||0;return `<button class="node ${st?'done':''}" data-l="${l}"><span class="c" style="${ls.lab&&String(ls.lab).length>2?'font-size:22px':''}">${ls.lab||ls.no}</span>${stars(st,'sm')}<span>${ls.node||`Bài ${ls.no}. ${ls.title}`}</span></button>`}).join('')}
@@ -8600,7 +8617,7 @@ function exPal(){let h='';EX.secs.forEach((s,si)=>{const ids=EX.qs.map((q,i)=>q.
  h+=`<div class="xps"><small>${s.title}</small><div>${ids.map(i=>`<button class="xpn ${exHas(EX.ans[i])||EX.ans[i]===true?'a':''} ${EX.flag[i]?'f':''} ${i===EX.i?'c':''}" data-j="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join('')}</div></div>`});return `<div class="xpal">${h}<p class="xleg"><span class="xpn a">1</span> đã làm <span class="xpn">1</span> chưa làm <span class="xpn f">1</span> đánh dấu</p></div>`}
 function exRender(){const el=$('#xp');if(!el||!EX)return;const q=EX.qs[EX.i],sec=EX.secs[q.sec],n=EX.qs.length,s=SUBJECTS.find(x=>x.id===EX.sid);
  const first=EX.qs.findIndex(x=>x.grp&&x.grp===q.grp)===EX.i;
- el.innerHTML=`<div class="ph"><h2>${s.name} · ${EX.dur} phút</h2><span class="pill xt" id="xt">⏱ ${exClock(exLeft())}</span><button class="ib" style="background:var(--soft)" id="xq" aria-label="Thoát bài thi">${ICON.x}</button></div>
+ el.innerHTML=`<div class="ph"><h2>${s.name} · ${EX.dc?EX.dcShort:EX.dur+' phút'}</h2><span class="pill xt" id="xt">⏱ ${exClock(exLeft())}</span><button class="ib" style="background:var(--soft)" id="xq" aria-label="Thoát bài thi">${ICON.x}</button></div>
 <div class="xbar"><button class="btn gh sm" id="xpl" aria-expanded="${EX.pal}">${exBarTxt()}</button><button class="btn ok sm" id="xs">Nộp bài</button></div>
 ${EX.pal?exPal():''}
 <div class="xsec"><b>${sec.title}</b> <span>(${exPt(sec.pts)} điểm)</span>${sec.note?`<small>${sec.note}</small>`:''}</div>
@@ -8663,24 +8680,24 @@ function exFinish(){const p=P(),secPts=EX.secs.map(()=>0),secOk=EX.secs.map(()=>
  const ch={};EX.qs.forEach((q,i)=>{if(q.t==='write')return;const c=exChap(EX.sid,q.lid);if(!c)return;const k=c.ci;ch[k]=ch[k]||{c:c.c,ok:0,n:0,bad:{}};ch[k].n++;if(EX.ok[i])ch[k].ok++;else ch[k].bad[q.lid]=(ch[k].bad[q.lid]||0)+1});
  EX.ch=Object.keys(ch).sort((a,b)=>a-b).map(k=>ch[k]);
  /* ghi lịch sử, câu sai vào mục ôn, XP, huy hiệu */
- p.exams=p.exams||[];p.exams.push({s:EX.sid,m:EX.dur,sc:tot,d:today()});if(p.exams.length>60)p.exams.splice(0,p.exams.length-60);
+ p.exams=p.exams||[];p.exams.push({s:EX.dc?'dc:'+EX.dc:EX.sid,m:EX.dur,sc:tot,d:today()});if(p.exams.length>60)p.exams.splice(0,p.exams.length-60);
  /* chỉ ghi câu em đã làm nhưng sai (câu bỏ trống không đưa vào mục ôn) */
  EX.qs.forEach((q,i)=>{if(!EX.ok[i]&&exHas(EX.ans[i])&&q.t!=='write'&&!q.grp&&validQ(q)){const c={...q};['sec','w','lv','sub'].forEach(k=>delete c[k]);recordWrong(c)}});
- EX.xp=Math.round(tot*(EX.dur===45?10:5));save();addXP(EX.xp);
- if(EX.dur===45&&tot>=8)award('thi_'+EX.sid);if(tot>=10)award('thi10');
+ EX.xp=Math.round(tot*(EX.dc||EX.dur===45?10:5));save();addXP(EX.xp);
+ if(!EX.dc&&EX.dur===45&&tot>=8)award('thi_'+EX.sid);if(tot>=10)award('thi10');
  go('examRes',{},false);if(tot>=8){SFX.play('win');confetti()}else SFX.play(tot>=5?'ok':'bad')}
 
 /* ----- kết quả ----- */
 S.examRes=m=>{if(!EX||!EX.done){back();return}const s=SUBJECTS.find(x=>x.id===EX.sid),t=EX.tot;
  const msg=t>=9?'Xuất sắc! Em đã sẵn sàng cho kì thi!':t>=8?'Giỏi lắm! Chỉ cần ôn thêm chút nữa thôi.':t>=6.5?'Khá tốt! Xem phần nào còn yếu để ôn thêm nhé.':t>=5?'Đạt rồi! Ôn lại các phần màu cam rồi làm đề mới nhé.':'Chưa đạt — đừng buồn! Xem lời giải và ôn lại từng phần nhé.';
  const mm=Math.floor(EX.used/60),ss=EX.used%60;
- m.innerHTML=`${backBtn('Thi thử')}<div class="card xres">${goat(t>=6.5?'happy':t>=5?'idle':'sad','')}<div><div class="xsc"><b>${exPt(t)}</b><small>/10 điểm</small></div><h2>${msg}</h2><p>${s.name} · đề ${EX.dur} phút · làm trong ${mm} phút ${ss} giây${EX.auto?' (hết giờ, bài tự nộp)':''} · +${EX.xp} XP</p>${EX.skipW?'<p style="font-size:14px;color:var(--mute)">Em bỏ qua phần viết nên phần này được 0 điểm.</p>':''}</div></div>
+ m.innerHTML=`${backBtn(EX.dc?'Đề cương':'Thi thử')}<div class="card xres">${goat(t>=6.5?'happy':t>=5?'idle':'sad','')}<div><div class="xsc"><b>${exPt(t)}</b><small>/10 điểm</small></div><h2>${msg}</h2><p>${s.name} · ${EX.dc?EX.dcTitle:'đề '+EX.dur+' phút'} · làm trong ${mm} phút ${ss} giây${EX.auto?' (hết giờ, bài tự nộp)':''} · +${EX.xp} XP</p>${EX.skipW?'<p style="font-size:14px;color:var(--mute)">Em bỏ qua phần viết nên phần này được 0 điểm.</p>':''}</div></div>
 <h2 class="sec">Điểm từng phần</h2><div class="card xtab">${EX.secs.map((sc,i)=>{const w=EX.qs.find(q=>q.sec===i&&q.t==='write');return `<div class="xr"><span>${sc.title}</span><span class="c">${w?`tự đánh giá · ${EX.skipW?'bỏ qua':w.one?'tự luận':EX.selfMode==='b'?'bài hoàn chỉnh':'dàn ý'}`:`đúng ${EX.secOk[i]}/${sc.n} câu`}</span><b>${exPt(EX.secPts[i])}/${exPt(sc.pts)}</b></div>`}).join('')}<div class="xr t"><span>Tổng điểm</span><span></span><b>${exPt(t)}/10</b></div></div>
 <h2 class="sec">Phần nào còn yếu?</h2><div class="card xtab">${EX.ch.map((c,k)=>{const r=c.n?c.ok/c.n:0,weak=r<.7;const lid=Object.entries(c.bad).sort((a,b)=>b[1]-a[1])[0];return `<div class="xr ch"><span><b>${exChLab(c.c)}</b> · ${c.c.title}</span><span class="bar"><i style="width:${Math.round(r*100)}%;background:${weak?'var(--pri)':'var(--ok)'}"></i></span><span class="c">${c.ok}/${c.n}</span>${weak&&lid?`<button class="btn gh sm" data-lid="${lid[0]}">Luyện lại</button>`:'<span class="okk">✓</span>'}</div>`}).join('')}<p class="xnote">Nút <b>Luyện lại</b> mở phần Luyện tập của bài em sai nhiều nhất trong ${s.id==='anh'?'unit':s.id==='van'?'bài':'chương'} đó.</p></div>
-<div class="row" style="flex-wrap:wrap"><button class="btn b2" id="xrv">📖 Xem lại bài làm và lời giải</button><button class="btn gh" id="xnw">Làm đề mới</button></div>`;
+<div class="row" style="flex-wrap:wrap"><button class="btn b2" id="xrv">📖 Xem lại bài làm và lời giải</button><button class="btn gh" id="xnw">${EX.dc?'Làm lại đề này':'Làm đề mới'}</button></div>`;
  $$('[data-lid]',m).forEach(b=>b.onclick=()=>{SFX.play('pop');go('lesson',{lid:b.dataset.lid,tab:'prac',ci:0})});
  $('#xrv',m).onclick=()=>{SFX.play('pop');go('examRev',{only:false})};
- $('#xnw',m).onclick=()=>{SFX.play('pop');const sid=EX.sid,d=EX.dur;V=HIST.pop()||{name:'examHome',sid};exStart(sid,d)}};
+ $('#xnw',m).onclick=()=>{SFX.play('pop');const sid=EX.sid,d=EX.dur,dc=EX.dc;V=HIST.pop()||{name:dc?'dcHome':'examHome',sid};dc?dcStart(dc):exStart(sid,d)}};
 
 /* ----- xem lại bài làm ----- */
 function exYour(q,v){if(!exHas(v))return '<i>chưa làm</i>';return q.t==='mc'?nb(q.o[v]):esc(String(v))}
@@ -9201,11 +9218,253 @@ EXAM.lsdl={h1:[...LSX_H1,...DLX_H1],h2:[...LSX_H2,...DLX_H2],h1lab:'LS Bài 1 �
   {title:'Phần III. Trả lời ngắn',desc:'4 câu tính toán (2 Lịch sử, 2 Địa lí)',note:'Chỉ gõ chữ số.',pts:2,make:(E,s)=>{const a=exHalf(LSX,3,['num'],2,s);if(a.length<2)a.push(...exHalf(LSX,2,['num'],2-a.length,s));const b=exHalf(DLX,3,['num'],2,s);if(b.length<2)b.push(...exHalf(DLX,2,['num'],2-b.length,s));return [...a,...b]}},
   {title:'Phần IV. Tự luận',desc:'1 câu gồm ý a (Lịch sử) và ý b (Địa lí)',note:'Làm ra giấy, sau đó tự đánh giá theo bảng tiêu chí.',pts:2,make:()=>lsdlEssay()}]}};
 
+/* ===================== ĐỀ CƯƠNG ÔN TẬP =====================
+   Đề thi có sẵn (lấy từ đề cương của lớp), câu hỏi cố định, giữ nguyên thứ tự phương án như đề gốc.
+   DC[sid] = [{id, short, title, src, dur, secs:[{title, note, pts, qs:[câu]}]}]
+   Làm bài dùng chung bộ máy Thi thử (EX.dc = mã đề); phần tự luận là 1 câu tự đánh giá theo biểu điểm. */
+const DC={};
+/* ----- dựng câu ----- */
+const dcM=(no,lid,q,o,a,s)=>({t:'mc',q,o,a:'ABCD'.indexOf(a),s,sub:'Câu '+no,lid});
+const dcDS=(pid,no,lid,ctx,st)=>st.map(([t,v,s],i)=>({...TF(`<b>${'abcd'[i]})</b> ${t}`,!!v,s),ctx,ctxh:`Câu ${no} — chọn Đúng hoặc Sai cho mỗi ý`,grp:pid+'ds'+no,sub:`Câu ${no} · ý ${'abcd'[i]}`,lid,no}));
+/* luôn cho nhập dấu âm (bài đều là số nguyên) để nút ± không gợi ý dấu của đáp án */
+const dcN=(no,lid,q,a,s)=>({t:'num',q,a:String(a),s,sub:'Câu '+no,lid,neg:1});
+const dcW=(lid,q,ck,s)=>({t:'write',one:1,q,how:'Em làm phần tự luận <b>ra giấy</b>, trình bày đầy đủ từng bước. Khi nộp bài, em <b>đọc lại bài làm và tự đánh dấu</b> những ý đã làm đúng (điểm phần này là điểm tự đánh giá), sau đó xem lời giải chi tiết.',ck,ckd:ck,s,lid});
+const dcSup=n=>`<sup>${n}</sup>`;
+
+/* ----- hình vẽ (vẽ lại bằng SVG từ đề gốc) ----- */
+const DCF={};
+{const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">${t}</text>`;
+ const pts=a=>a.map(p=>p.map(v=>Math.round(v*10)/10).join(',')).join(' ');
+ const poly=(n,cx,cy,r,rot=0)=>pts([...Array(n)].map((_,k)=>{const t=rot+k*2*Math.PI/n;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]}));
+ const star=(cx,cy,R,r)=>pts([...Array(10)].map((_,k)=>{const t=-Math.PI/2+k*Math.PI/5,q=k%2?r:R;return [cx+q*Math.cos(t),cy+q*Math.sin(t)]}));
+ const svg=(vb,w,body,lbl)=>`<svg class="dcfig" viewBox="${vb}" style="max-width:${w}px" role="img" aria-label="${lbl}">${body}</svg>`;
+ /* 4 hình: tam giác đều, hình chữ nhật, lục giác đều, hình bình hành */
+ DCF.shapes=svg('0 0 400 100',420,`<polygon points="20,72 84,72 52,17" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+<rect x="112" y="32" width="80" height="40" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+<polygon points="${poly(6,250,46,28)}" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+<polygon points="300,72 368,72 392,24 324,24" fill="#e879f9" stroke="#a21caf" stroke-width="2"/>
+${lab(52,94,'Hình 1')}${lab(152,94,'Hình 2')}${lab(250,94,'Hình 3')}${lab(346,94,'Hình 4')}`,'Hình 1 tam giác đều, Hình 2 hình chữ nhật, Hình 3 lục giác đều, Hình 4 hình bình hành');
+ /* A bông hoa 4 cánh, B trái tim, C ngôi sao 5 cánh, D biển cấm đi ngược chiều */
+ const petal=`M45 48 Q29 29 45 10 Q61 29 45 48Z`;
+ DCF.sym=svg('0 0 360 112',380,`<g fill="none" stroke="#7e22ce" stroke-width="2.5">${[0,90,180,270].map(r=>`<path d="${petal}" transform="rotate(${r} 45 48)"/>`).join('')}</g>
+<path d="M135 82 C98 58 100 22 122 22 C130 22 135 28 135 34 C135 28 140 22 148 22 C170 22 172 58 135 82Z" fill="#ef4444"/>
+<polygon points="${star(225,50,36,15)}" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+<circle cx="315" cy="48" r="35" fill="#dc2626"/><rect x="292" y="41" width="46" height="14" fill="#fff"/>
+${lab(45,106,'A')}${lab(135,106,'B')}${lab(225,106,'C')}${lab(315,106,'D')}`,'A bông hoa bốn cánh, B trái tim, C ngôi sao năm cánh, D biển cấm đi ngược chiều');
+ DCF.cross=svg('0 0 120 120',130,`<circle cx="60" cy="60" r="51" fill="#fff" stroke="#e11d1d" stroke-width="9"/><rect x="48" y="23" width="24" height="74" fill="#e11d1d"/><rect x="23" y="48" width="74" height="24" fill="#e11d1d"/>`,'Dấu chữ thập đỏ trong đường tròn');
+ DCF.narrow=svg('0 0 140 126',140,`<polygon points="70,10 131,116 9,116" fill="#facc15" stroke="#dc2626" stroke-width="10" stroke-linejoin="round"/>
+<g fill="none" stroke="#111" stroke-width="7"><path d="M50 108 L50 90 C50 76 60 72 60 60 L60 44"/><path d="M90 108 L90 90 C90 76 80 72 80 60 L80 44"/></g>`,'Biển báo nguy hiểm đường hẹp cả hai bên');
+ DCF.garden=(w)=>svg('0 0 300 132',320,`<g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="150" height="76"/><polygon points="160,18 160,94 244,94"/><path d="M160 84 L170 84 L170 94" stroke-width="1.5"/><path d="M160 100 Q202 114 244 100" stroke-dasharray="5 4"/></g>
+${lab(90,60,'Khu vườn')}<text x="174" y="75" font-size="10" font-weight="700" fill="currentColor">Đất mua</text><text x="174" y="88" font-size="10" font-weight="700" fill="currentColor">thêm</text>${lab(202,126,'16 m')}${lab(85,13,'30 m')}<text x="16" y="60" font-size="13" font-weight="700" fill="currentColor">${w} m</text>`,'Khu vườn hình chữ nhật 30 m × '+w+' m và miếng đất mua thêm hình tam giác có cạnh đáy 16 m');
+ /* biển báo: 1 cấm đi ngược chiều, 2 cấm đỗ xe, 3 cấm rẽ trái, 4 hết mọi lệnh cấm */
+ const stripes=(cx,cy,r)=>[-7.5,-4.5,-1.5,1.5,4.5,7.5].map(d=>{const h=Math.sqrt(r*r-d*d),ox=cx+d/Math.SQRT2,oy=cy+d/Math.SQRT2,ux=1/Math.SQRT2,uy=-1/Math.SQRT2;return `<line x1="${(ox-h*ux).toFixed(1)}" y1="${(oy-h*uy).toFixed(1)}" x2="${(ox+h*ux).toFixed(1)}" y2="${(oy+h*uy).toFixed(1)}"/>`}).join('');
+ DCF.signs=svg('0 0 400 112',420,`<circle cx="50" cy="46" r="36" fill="#dc2626"/><rect x="26" y="39" width="48" height="14" fill="#fff"/>
+<circle cx="150" cy="46" r="33" fill="#1d4ed8" stroke="#dc2626" stroke-width="7"/><line x1="127" y1="23" x2="173" y2="69" stroke="#dc2626" stroke-width="7"/>
+<circle cx="250" cy="46" r="33" fill="#fff" stroke="#dc2626" stroke-width="7"/><path d="M257 72 L257 40 L240 40" fill="none" stroke="#111" stroke-width="6"/><polygon points="242,30 228,40 242,50" fill="#111"/><line x1="227" y1="23" x2="273" y2="69" stroke="#dc2626" stroke-width="6"/>
+<circle cx="350" cy="46" r="35" fill="#fff" stroke="#111" stroke-width="2.5"/><g stroke="#555" stroke-width="1.6">${stripes(350,46,34)}</g>
+${lab(50,106,'Biển 1')}${lab(150,106,'Biển 2')}${lab(250,106,'Biển 3')}${lab(350,106,'Biển 4')}`,'Biển 1 cấm đi ngược chiều, Biển 2 cấm đỗ xe, Biển 3 cấm rẽ trái, Biển 4 hết mọi lệnh cấm');
+ DCF.sapa=`<table class="t" style="font-size:15px"><tr><th>Thứ</th><th>Thứ hai</th><th>Thứ ba</th><th>Thứ tư</th><th>Thứ năm</th></tr><tr><th>Nhiệt độ</th><td>−1&nbsp;°C</td><td>0&nbsp;°C</td><td>−3&nbsp;°C</td><td>1&nbsp;°C</td></tr></table>`}
+
+/* ----- phần chung của 2 đề khảo sát (cùng khung) ----- */
+const DC_SECT=['Phần 1. Trắc nghiệm nhiều phương án lựa chọn','Phần 2. Trắc nghiệm Đúng/Sai','Phần 3. Trắc nghiệm trả lời ngắn','Phần 4. Tự luận'];
+const DC_NOTE=['Chọn một phương án đúng (câu 1 – 12).','Trong mỗi ý a), b), c), d) chọn Đúng hoặc Sai.','Chỉ ghi kết quả (câu 15 – 18).','Làm ra giấy, trình bày đầy đủ (câu 19 – 22). Đề gốc không ghi điểm từng câu tự luận, app tạm chia điểm để em tự chấm.'];
+const dcSecs=(a,b,c,d)=>[a,b,c,d].map((qs,i)=>({title:DC_SECT[i],note:DC_NOTE[i],pts:[3,2,2,3][i],qs}));
+const DC_BO=`Dùng quy tắc bỏ dấu ngoặc cho phép tính (15 − 191) − (25 − 91) ta có kết quả:`;
+const DC_BO_O=['15 − 191 − 25 − 91','15 − 191 − 25 + 91','15 + 191 − 25 − 91','15 − 191 + 25 − 91'];
+const DC_BO_S='Bỏ ngoặc có dấu “+” đằng trước: giữ nguyên dấu → 15 − 191. Bỏ ngoặc có dấu “−” đằng trước: <b>đổi dấu</b> các số hạng trong ngoặc → −25 + 91. Kết quả: <b>15 − 191 − 25 + 91</b>.';
+const DC_C4='<br><small>Đề gốc hỏi “Nếu 12 ⋮ x và 15 ⋮ x thì x là:” — cách hỏi đó có nhiều phương án đúng (x thuộc cả Ư(12), Ư(15) và ƯC(12; 15)), nên app sửa lại câu hỏi.</small>';
+const DC_TD='Tam giác đều (3 cạnh bằng nhau), hình vuông (4 cạnh bằng nhau), lục giác đều (6 cạnh bằng nhau): <b>mỗi hình đều có tất cả các cạnh bằng nhau</b>. Hình thoi cũng có 4 cạnh bằng nhau, nhưng nhóm có hình thoi còn có hình chữ nhật và hình thang cân (các cạnh không bằng nhau hết). Các nhóm còn lại cũng có hình chữ nhật hoặc hình thang cân.<br><small>Đề gốc hỏi “Các hình có các cạnh bằng nhau là:”; app hỏi rõ hơn.</small>';
+const DC_TAM='Quay nửa vòng (180°) quanh một điểm mà hình trùng với chính nó thì hình có tâm đối xứng: đó là <b>A</b> (bông hoa 4 cánh) và <b>D</b> (biển cấm đi ngược chiều). Trái tim (B) và ngôi sao 5 cánh (C) không có tâm đối xứng.';
+
+DC.toan=[
+/* ===== Đề số 1 (đề khảo sát cuối kì I, 2025 – 2026) ===== */
+{id:'toan1',short:'Đề số 1',title:'Đề số 1 · Khảo sát cuối kì I',src:'Đề khảo sát chất lượng cuối kì I · năm học 2025 – 2026',dur:90,secs:dcSecs([
+ dcM(1,'t1','Cho tập hợp A = {−2; 5; 2; −8}. Khẳng định nào sau đây là đúng?',['8 ∈ A','5 ∉ A','2 ∈ A','−5 ∈ A'],'C','Các phần tử của A là −2; 5; 2; −8. Số 2 có trong A nên <b>2 ∈ A</b>. Số 8 và −5 không thuộc A; số 5 thuộc A nên viết 5 ∉ A là sai.'),
+ dcM(2,'t6',`Kết quả của phép tính 3${dcSup(5)} : 3 là:`,[`3${dcSup(5)}`,`3${dcSup(4)}`,`3${dcSup(6)}`,`1${dcSup(5)}`],'B',`Chia hai lũy thừa cùng cơ số: giữ cơ số, <b>trừ</b> số mũ: 3${dcSup(5)} : 3${dcSup(1)} = 3${dcSup('5 − 1')} = <b>3${dcSup(4)}</b>.`),
+ dcM(3,'t10','Khẳng định nào sau đây là <b>sai</b>?',['Số 5 là số nguyên tố.','Có hai số tự nhiên liên tiếp đều là số nguyên tố.','Số 6 có 3 ước nguyên tố.','Số 2 là số nguyên tố chẵn duy nhất.'],'C','6 = 2 · 3 nên 6 chỉ có <b>2 ước nguyên tố</b> là 2 và 3 → C sai. (B đúng: 2 và 3 là hai số tự nhiên liên tiếp đều là số nguyên tố.)'),
+ dcM(4,'t11','Tập hợp tất cả các ước chung của 12 và 15 được kí hiệu là:',['Ư(12)','Ư(15)','ƯC(12; 15)','ƯCLN(12; 15)'],'C','Tập hợp các <b>ước chung</b> của 12 và 15 kí hiệu là <b>ƯC(12; 15)</b> = {1; 3}. Ư(12), Ư(15) là tập hợp ước của từng số; ƯCLN(12; 15) = 3 là một số, không phải tập hợp.'+DC_C4),
+ dcM(5,'t13','Số đối của −5 là:',['5','−5','0','−10'],'A','Số đối của −5 là <b>5</b> (vì −5 + 5 = 0).'),
+ dcM(6,'t13','Liệt kê các phần tử của tập hợp A = {x ∈ ℤ | −3 < x < 4} là:',['{1; 2; 0; −1; −2}','{1; 2; 3; 0; −1; −2; −3}','{−2; −1; 0; 1; 2; 3}','{1; 2; 3; −1; −2; −3}'],'C','Các số nguyên lớn hơn −3 và nhỏ hơn 4 là −2; −1; 0; 1; 2; 3 (không lấy −3 và 4 vì dấu “<”).'),
+ dcM(7,'t15',DC_BO,DC_BO_O,'B',DC_BO_S),
+ dcM(8,'t18','Trong nhóm nào dưới đây, <b>mỗi hình</b> đều có tất cả các cạnh bằng nhau?',['Hình vuông, hình chữ nhật, hình lục giác đều.','Hình chữ nhật, hình thang cân, hình thoi.','Hình thang cân, hình tam giác đều, hình vuông.','Hình tam giác đều, hình vuông, hình lục giác đều.'],'D',DC_TD),
+ dcM(9,'t20','Phát biểu nào sau đây là <b>sai</b>?',['Diện tích hình thoi bằng nửa tích hai đường chéo.','Diện tích hình thang bằng nửa tích của tổng hai đáy với chiều cao.','Diện tích hình chữ nhật bằng nửa tích chiều dài với chiều rộng.','Diện tích hình vuông bằng bình phương của cạnh.'],'C','Diện tích hình chữ nhật bằng <b>tích</b> chiều dài với chiều rộng (S = a · b), không phải nửa tích → C sai.'),
+ dcM(10,'t21','Hình nào dưới đây có <b>đúng hai</b> trục đối xứng?',['Hình thang.','Tam giác đều.','Hình thang cân.','Hình chữ nhật.'],'D','Hình chữ nhật (có hai cạnh kề khác nhau) có <b>đúng 2 trục đối xứng</b>: hai đường thẳng đi qua trung điểm của hai cặp cạnh đối. (Nếu hai cạnh kề bằng nhau thì đó là hình vuông, có 4 trục.) Tam giác đều có 3 trục, hình thang cân có 1 trục, hình thang thường không có trục đối xứng.'),
+ dcM(11,'t22','Trong các hình sau đây, hình nào <b>không</b> có tâm đối xứng?'+DCF.shapes,['Hình 2','Hình 1','Hình 3','Hình 4'],'B','Hình chữ nhật (Hình 2), lục giác đều (Hình 3), hình bình hành (Hình 4) đều có tâm đối xứng là giao điểm các đường chéo. <b>Tam giác đều (Hình 1)</b> không có tâm đối xứng.'),
+ dcM(12,'t22','Trong các hình dưới đây, những hình có tâm đối xứng là:'+DCF.sym,['Hình B, D','Hình A, C','Hình A, B, C','Hình A, D'],'D',DC_TAM)],
+ [...dcDS('toan1',13,'t13','Cho tập hợp A = {−2; 0; 1; 3; 5; 2; 4; −1; −3}.',[
+  ['Các số nguyên âm trong tập hợp A là −3; −2; −1.',1,'Đúng — các số nhỏ hơn 0 trong A là −3; −2; −1.'],
+  ['Các số nguyên dương trong tập hợp A là 0; 1; 2; 3; 4; 5.',0,'Sai — số 0 không phải số nguyên dương. Các số nguyên dương trong A là 1; 2; 3; 4; 5.'],
+  ['Tổng của số nguyên nhỏ nhất và số nguyên lớn nhất trong tập hợp A là 4.',0,'Sai — số nhỏ nhất là −3, lớn nhất là 5: (−3) + 5 = 2.'],
+  ['Sắp xếp các số nguyên trong A theo thứ tự tăng dần là: −1; −2; −3; 0; 1; 2; 3; 4; 5.',0,'Sai — vì −3 < −2 < −1, thứ tự tăng dần đúng là −3; −2; −1; 0; 1; 2; 3; 4; 5.']]),
+  ...dcDS('toan1',14,'t18','Cho một tam giác đều có một cạnh bằng 2 cm.',[
+  ['Hai cạnh còn lại của tam giác đều đã cho có độ dài nhỏ hơn 2 cm.',0,'Sai — tam giác đều có ba cạnh bằng nhau nên hai cạnh còn lại đều bằng 2 cm.'],
+  ['Hình tam giác đều có ba góc bằng nhau.',1,'Đúng — mỗi góc bằng 60°.'],
+  ['Hình tam giác đều có đúng một trục đối xứng.',0,'Sai — tam giác đều có <b>3</b> trục đối xứng.'],
+  ['Có thể ghép 2 tam giác đều có cạnh bằng 2 cm thành một hình thoi có cạnh bằng 2 cm.',1,'Đúng — ghép hai tam giác đều chung một cạnh được tứ giác có 4 cạnh đều bằng 2 cm, đó là hình thoi.']])],
+ [dcN(15,'t14','Tìm x, biết x − 5 = 2.',7,'x = 2 + 5 = <b>7</b>.'),
+  dcN(16,'t17','Trong các số −8; −4; 19; 3, số nào thuộc ƯC(16; 28)?',-4,'ƯCLN(16; 28) = 4 nên ƯC(16; 28) = Ư(4) = {1; −1; 2; −2; 4; −4}. Trong các số đã cho chỉ có <b>−4</b> thuộc ƯC(16; 28). (−8 không là ước của 28; 19 và 3 không là ước của 16.)'),
+  dcN(17,'t20','Một hình vuông có chu vi là 36 cm thì có cạnh là bao nhiêu xăng-ti-mét?',9,'Cạnh hình vuông = chu vi : 4 = 36 : 4 = <b>9</b> (cm).'),
+  dcN(18,'t21','Hình bên có mấy trục đối xứng?'+DCF.cross,4,'Dấu chữ thập có 4 nhánh dài bằng nhau nằm trong đường tròn nên có <b>4 trục đối xứng</b>: 1 trục dọc, 1 trục ngang và 2 trục chéo.')],
+ [dcW('t16',`<b>Câu 19 (1 điểm).</b> Tính hợp lí các biểu thức sau (nếu có thể):<br>a) 18 · (−112) + 18 · 12;&nbsp;&nbsp;&nbsp;b) (124 − 35) − (−32 + 124).<br><br>
+<b>Câu 20 (0,75 điểm).</b> Năm học mới, một trường THCS nhập học cho các bạn học sinh khối lớp 6. Biết rằng với số học sinh vừa nhập học, nếu xếp hàng 15, hàng 25, hàng 30 thì đều vừa đủ. Tính số học sinh khối lớp 6 mà trường mới nhận vào, biết số học sinh chưa đến 200 em.<br><br>
+<b>Câu 21 (0,75 điểm).</b> Bác An có một khu vườn hình chữ nhật có chiều dài 30 m, chiều rộng 15 m.${DCF.garden(15)}a) Tính diện tích khu vườn.<br>b) Đầu năm, do giá nhà đất giảm mạnh nên bác An quyết định vay ngân hàng 1,2 tỷ đồng trong thời gian một năm để mua thêm một miếng đất kế bên khu vườn (hình vẽ). Giá mua miếng đất đúng bằng số tiền vay. Miếng đất có dạng tam giác vuông, một cạnh góc vuông là chiều rộng khu vườn, cạnh góc vuông kia dài 16 m. Khi vay ngân hàng, bác An phải trả tiền lãi, biết rằng số tiền bác vay gấp 24 lần số tiền lãi phải trả sau 1 năm. Hỏi sau một năm, bác An cần bán miếng đất mua thêm với giá bao nhiêu tiền 1 m² để có lời 190 triệu đồng?<br><br>
+<b>Câu 22 (0,5 điểm).</b> Tìm số nguyên n để (6n + 15) ⋮ (3n + 2).`,[
+  ['Câu 19a: 18 · (−112 + 12) = 18 · (−100) = −1 800',.5],
+  ['Câu 19b: bỏ ngoặc, nhóm (124 − 124) + (32 − 35), được kết quả −3',.5],
+  ['Câu 20: lập luận số học sinh là bội chung của 15, 25, 30 và nhỏ hơn 200',.25],
+  ['Câu 20: tính đúng BCNN(15, 25, 30) = 150',.25],
+  ['Câu 20: chọn được 150 và kết luận 150 học sinh',.25],
+  ['Câu 21a: diện tích khu vườn 30 · 15 = 450 m²',.25],
+  ['Câu 21b: tính đúng diện tích miếng đất (120 m²) và tiền lãi (50 triệu đồng)',.25],
+  ['Câu 21b: tính số tiền cần thu (1 440 triệu đồng) và giá bán 12 triệu đồng/m²',.25],
+  ['Câu 22: viết 6n + 15 = 2(3n + 2) + 11, suy ra 3n + 2 là ước của 11',.25],
+  ['Câu 22: xét các trường hợp, tìm được n ∈ {−1; 3}',.25]],
+ `<b>Câu 19.</b><br>a) 18 · (−112) + 18 · 12 = 18 · (−112 + 12) = 18 · (−100) = <b>−1 800</b>.<br>b) (124 − 35) − (−32 + 124) = 124 − 35 + 32 − 124 = (124 − 124) + (32 − 35) = 0 + (−3) = <b>−3</b>.<br><br>
+<b>Câu 20.</b> Gọi số học sinh là x (0 < x < 200). Xếp hàng 15, hàng 25, hàng 30 đều vừa đủ nên x ∈ BC(15, 25, 30).<br>15 = 3 · 5; 25 = 5²; 30 = 2 · 3 · 5 → BCNN(15, 25, 30) = 2 · 3 · 5² = 150.<br>BC(15, 25, 30) = B(150) = {0; 150; 300; …}. Vì 0 < x < 200 nên x = 150.<br>Vậy trường nhận <b>150 học sinh</b> lớp 6.<br><br>
+<b>Câu 21.</b><br>a) Diện tích khu vườn: 30 · 15 = <b>450 (m²)</b>.<br>b) Miếng đất mua thêm là hình tam giác vuông (góc vuông ở chân chiều rộng khu vườn), hai cạnh góc vuông là 15 m (bằng chiều rộng khu vườn) và 16 m, nên diện tích là 15 · 16 : 2 = 120 (m²).<br>1,2 tỷ đồng = 1 200 triệu đồng. Tiền lãi sau 1 năm: 1 200 : 24 = 50 (triệu đồng).<br>Giá mua miếng đất là 1 200 triệu đồng (bằng số tiền vay). Để có lời 190 triệu đồng, bác An cần bán miếng đất được: 1 200 + 50 + 190 = 1 440 (triệu đồng).<br>Giá bán 1 m²: 1 440 : 120 = 12 (triệu đồng).<br>Vậy bác An cần bán với giá <b>12 triệu đồng/m²</b> (12 000 000 đồng/m²).<br><small>Đề gốc không nói rõ giá mua đất và hình dạng miếng đất; app bổ sung hai dữ kiện này (giá mua bằng số tiền vay, tam giác vuông) để bài chỉ có một đáp án.</small><br><br>
+<b>Câu 22.</b> Ta có 6n + 15 = 2(3n + 2) + 11. Vì 2(3n + 2) ⋮ (3n + 2) nên để (6n + 15) ⋮ (3n + 2) thì 11 ⋮ (3n + 2), tức 3n + 2 ∈ Ư(11) = {1; −1; 11; −11}.<br>• 3n + 2 = 1 → 3n = −1 (loại, vì n không nguyên)<br>• 3n + 2 = −1 → 3n = −3 → n = −1<br>• 3n + 2 = 11 → 3n = 9 → n = 3<br>• 3n + 2 = −11 → 3n = −13 (loại)<br>Vậy <b>n ∈ {−1; 3}</b>.`)])},
+
+/* ===== Đề số 2 (đề khảo sát cuối kì I, 2025 – 2026, đề thứ hai) ===== */
+{id:'toan2',short:'Đề số 2',title:'Đề số 2 · Khảo sát cuối kì I',src:'Đề khảo sát chất lượng cuối kì I · năm học 2025 – 2026',dur:90,secs:dcSecs([
+ dcM(1,'t1','Cho tập hợp A = {−2; 5; 2; −8}. Khẳng định nào sau đây là đúng?',['8 ∈ A','5 ∈ A','2 ∉ A','−5 ∈ A'],'B','Số 5 là một phần tử của A nên <b>5 ∈ A</b>. Số 8 và −5 không thuộc A; số 2 thuộc A nên viết 2 ∉ A là sai.'),
+ dcM(2,'t6',`Kết quả của phép tính 3${dcSup(5)} · 3 là:`,[`3${dcSup(5)}`,`3${dcSup(4)}`,`3${dcSup(6)}`,`1${dcSup(5)}`],'C',`Nhân hai lũy thừa cùng cơ số: giữ cơ số, <b>cộng</b> số mũ: 3${dcSup(5)} · 3${dcSup(1)} = 3${dcSup('5 + 1')} = <b>3${dcSup(6)}</b>.`),
+ dcM(3,'t10','Khẳng định nào sau đây là <b>sai</b>?',['Số 5 là hợp số.','Có hai số tự nhiên liên tiếp đều là số nguyên tố.','Số 6 có 2 ước nguyên tố.','Số 2 là số nguyên tố chẵn duy nhất.'],'A','Số 5 chỉ có hai ước là 1 và 5 nên 5 là <b>số nguyên tố</b>, không phải hợp số → A sai.'),
+ dcM(4,'t11','Tập hợp tất cả các ước chung của 12 và 15 được kí hiệu là:',['Ư(12)','Ư(15)','ƯCLN(12; 15)','ƯC(12; 15)'],'D','Tập hợp các <b>ước chung</b> của 12 và 15 kí hiệu là <b>ƯC(12; 15)</b> = {1; 3}. Ư(12), Ư(15) là tập hợp ước của từng số; ƯCLN(12; 15) = 3 là một số, không phải tập hợp.'+DC_C4),
+ dcM(5,'t13','Số đối của −15 là:',['−15','15','0','−30'],'B','Số đối của −15 là <b>15</b> (vì −15 + 15 = 0).'),
+ dcM(6,'t13','Tập hợp A = {x ∈ ℤ | −3 < x < 3} viết dưới dạng liệt kê là:',['A = {1; 2; 0; −1; −2; −3}','A = {−2; −1; 0; 1; 2; 3}','A = {1; 2; −1; −2}','A = {1; 2; 0; −1; −2}'],'D','Các số nguyên lớn hơn −3 và nhỏ hơn 3 là −2; −1; 0; 1; 2 (không lấy −3 và 3). Phương án C thiếu số 0.<br><small>Đề gốc in phương án B trùng phương án A; app sửa lại phương án B cho khác.</small>'),
+ dcM(7,'t15',DC_BO,DC_BO_O,'B',DC_BO_S),
+ dcM(8,'t18','Trong nhóm nào dưới đây, <b>mỗi hình</b> đều có tất cả các cạnh bằng nhau?',['Hình vuông, hình chữ nhật, hình lục giác đều.','Hình chữ nhật, hình thang cân, hình thoi.','Hình tam giác đều, hình vuông, hình lục giác đều.','Hình thang cân, hình tam giác đều, hình vuông.'],'C',DC_TD),
+ dcM(9,'t20','Phát biểu nào sau đây là <b>sai</b>?',['Diện tích hình thoi bằng tích hai đường chéo.','Diện tích hình thang bằng nửa tích của tổng hai đáy với chiều cao.','Diện tích hình chữ nhật bằng tích chiều dài với chiều rộng.','Diện tích hình vuông bằng bình phương của cạnh.'],'A','Diện tích hình thoi bằng <b>nửa tích</b> hai đường chéo (S = m · n : 2) → A sai.'),
+ dcM(10,'t21','Hình nào dưới đây có <b>đúng ba</b> trục đối xứng?',['Hình thang.','Tam giác đều.','Hình thang cân.','Hình chữ nhật.'],'B','<b>Tam giác đều</b> có 3 trục đối xứng (mỗi trục đi qua một đỉnh và trung điểm cạnh đối diện). Hình chữ nhật có 2 trục, hình thang cân có 1 trục.'),
+ dcM(11,'t21','Trong các hình sau đây, hình nào <b>không</b> có trục đối xứng?'+DCF.shapes,['Hình 2','Hình 1','Hình 3','Hình 4'],'D','Hình bình hành được vẽ ở <b>Hình 4</b> không có trục đối xứng. (Hình chữ nhật và hình thoi là những hình bình hành đặc biệt nên có trục đối xứng.) Tam giác đều có 3 trục, hình chữ nhật có 2 trục, lục giác đều có 6 trục.'),
+ dcM(12,'t22','Trong các hình dưới đây, những hình có tâm đối xứng là:'+DCF.sym,['Hình B, D','Hình A, D','Hình A, B, C','Hình A, C'],'B',DC_TAM)],
+ [...dcDS('toan2',13,'t13','Cho tập hợp A = {−2; 0; 1; 3; 2; 4; −1; −3}.',[
+  ['Số nguyên âm nhỏ nhất trong tập hợp A là −1.',0,'Sai — vì −3 < −2 < −1 nên số nguyên âm nhỏ nhất là −3.'],
+  ['Số nguyên dương lớn nhất trong tập hợp A là 4.',1,'Đúng.'],
+  ['Hiệu của số nguyên lớn nhất và số nguyên nhỏ nhất trong tập hợp A là 7.',1,'Đúng — 4 − (−3) = 4 + 3 = 7.'],
+  ['Sắp xếp các số nguyên trong tập hợp theo thứ tự giảm dần: 4; 3; 2; 1; 0; −3; −2; −1.',0,'Sai — thứ tự giảm dần đúng là 4; 3; 2; 1; 0; −1; −2; −3.']]),
+  ...dcDS('toan2',14,'t18','Cho một hình vuông có một cạnh bằng 2 cm.',[
+  ['Các cạnh còn lại của hình vuông đã cho có độ dài bằng 2 cm.',1,'Đúng — hình vuông có 4 cạnh bằng nhau.'],
+  ['Hình vuông chỉ có một góc vuông.',0,'Sai — hình vuông có 4 góc vuông.'],
+  ['Hình vuông có đúng hai trục đối xứng.',0,'Sai — hình vuông có <b>4</b> trục đối xứng (2 đường chéo và 2 đường nối trung điểm hai cạnh đối).'],
+  ['Có thể ghép 2 hình vuông có cạnh bằng 2 cm thành một hình chữ nhật có diện tích 8 cm².',1,'Đúng — ghép được hình chữ nhật 4 cm × 2 cm, diện tích 4 · 2 = 8 (cm²).']])],
+ [dcN(15,'t14','Tìm x, biết x − 5 = 9.',14,'x = 9 + 5 = <b>14</b>.'),
+  dcN(16,'t17','Trong các số −8; −5; 19; 3, số nào thuộc ƯC(16; 32)?',-8,'ƯCLN(16; 32) = 16 nên ƯC(16; 32) = Ư(16) = {±1; ±2; ±4; ±8; ±16}. Trong các số đã cho chỉ có <b>−8</b> thuộc ƯC(16; 32).'),
+  dcN(17,'t20','Một hình tam giác đều có chu vi là 36 cm thì cạnh của nó bằng bao nhiêu xăng-ti-mét?',12,'Tam giác đều có 3 cạnh bằng nhau: cạnh = 36 : 3 = <b>12</b> (cm).'),
+  dcN(18,'t21','Hình bên (biển báo nguy hiểm “Đường hẹp cả hai bên”) có mấy trục đối xứng?'+DCF.narrow,1,'Biển có <b>1 trục đối xứng</b> là đường thẳng đứng đi qua đỉnh trên của tam giác: hai vạch đường đối xứng nhau qua trục này.')],
+ [dcW('t16',`<b>Câu 19 (1 điểm).</b> Tính hợp lí các biểu thức sau:<br>a) 29 · 35 + 29 · (−135);&nbsp;&nbsp;&nbsp;b) (124 − 55) − (−51 + 124).<br><br>
+<b>Câu 20 (0,75 điểm).</b> Năm học mới, một trường THCS nhập học cho các bạn học sinh khối lớp 6. Biết rằng với số học sinh vừa nhập học, nếu xếp hàng 15, hàng 18, hàng 36 thì đều vừa đủ. Tính số học sinh khối lớp 6 mà trường mới nhận vào, biết số học sinh chưa đến 200 em.<br><br>
+<b>Câu 21 (0,75 điểm).</b> Bác An có một khu vườn hình chữ nhật có chiều dài 30 m, chiều rộng 18 m.${DCF.garden(18)}a) Tính diện tích khu vườn.<br>b) Đầu năm, do giá nhà đất giảm mạnh nên bác An quyết định vay ngân hàng 1,3 tỷ đồng trong thời gian một năm để mua thêm một miếng đất kế bên khu vườn (hình vẽ). Giá mua miếng đất đúng bằng số tiền vay. Miếng đất có dạng tam giác vuông, một cạnh góc vuông là chiều rộng khu vườn, cạnh góc vuông kia dài 16 m. Khi vay ngân hàng, bác An phải trả tiền lãi, biết rằng số tiền bác vay gấp 20 lần số tiền lãi phải trả sau 1 năm. Hỏi sau một năm, bác An cần bán miếng đất mua thêm với giá bao nhiêu tiền 1 m² để có lời 75 triệu đồng?<br><br>
+<b>Câu 22 (0,5 điểm).</b> Tìm số nguyên n để (10n − 20) ⋮ (2n − 3).`,[
+  ['Câu 19a: 29 · (35 − 135) = 29 · (−100) = −2 900',.5],
+  ['Câu 19b: bỏ ngoặc, nhóm (124 − 124) + (51 − 55), được kết quả −4',.5],
+  ['Câu 20: lập luận số học sinh là bội chung của 15, 18, 36 và nhỏ hơn 200',.25],
+  ['Câu 20: tính đúng BCNN(15, 18, 36) = 180',.25],
+  ['Câu 20: chọn được 180 và kết luận 180 học sinh',.25],
+  ['Câu 21a: diện tích khu vườn 30 · 18 = 540 m²',.25],
+  ['Câu 21b: tính đúng diện tích miếng đất (144 m²) và tiền lãi (65 triệu đồng)',.25],
+  ['Câu 21b: tính số tiền cần thu (1 440 triệu đồng) và giá bán 10 triệu đồng/m²',.25],
+  ['Câu 22: viết 10n − 20 = 5(2n − 3) − 5, suy ra 2n − 3 là ước của 5',.25],
+  ['Câu 22: xét các trường hợp, tìm được n ∈ {−1; 1; 2; 4}',.25]],
+ `<b>Câu 19.</b><br>a) 29 · 35 + 29 · (−135) = 29 · (35 − 135) = 29 · (−100) = <b>−2 900</b>.<br>b) (124 − 55) − (−51 + 124) = 124 − 55 + 51 − 124 = (124 − 124) + (51 − 55) = 0 + (−4) = <b>−4</b>.<br><br>
+<b>Câu 20.</b> Gọi số học sinh là x (0 < x < 200). Xếp hàng 15, hàng 18, hàng 36 đều vừa đủ nên x ∈ BC(15, 18, 36).<br>15 = 3 · 5; 18 = 2 · 3²; 36 = 2² · 3² → BCNN(15, 18, 36) = 2² · 3² · 5 = 180.<br>BC(15, 18, 36) = B(180) = {0; 180; 360; …}. Vì 0 < x < 200 nên x = 180.<br>Vậy trường nhận <b>180 học sinh</b> lớp 6.<br><br>
+<b>Câu 21.</b><br>a) Diện tích khu vườn: 30 · 18 = <b>540 (m²)</b>.<br>b) Miếng đất mua thêm là hình tam giác vuông (góc vuông ở chân chiều rộng khu vườn), hai cạnh góc vuông là 18 m (bằng chiều rộng khu vườn) và 16 m, nên diện tích là 18 · 16 : 2 = 144 (m²).<br>1,3 tỷ đồng = 1 300 triệu đồng. Tiền lãi sau 1 năm: 1 300 : 20 = 65 (triệu đồng).<br>Giá mua miếng đất là 1 300 triệu đồng (bằng số tiền vay). Để có lời 75 triệu đồng, bác An cần bán miếng đất được: 1 300 + 65 + 75 = 1 440 (triệu đồng).<br>Giá bán 1 m²: 1 440 : 144 = 10 (triệu đồng).<br>Vậy bác An cần bán với giá <b>10 triệu đồng/m²</b> (10 000 000 đồng/m²).<br><small>Đề gốc không nói rõ giá mua đất và hình dạng miếng đất; app bổ sung hai dữ kiện này (giá mua bằng số tiền vay, tam giác vuông) để bài chỉ có một đáp án.</small><br><br>
+<b>Câu 22.</b> Ta có 10n − 20 = 5(2n − 3) − 5. Vì 5(2n − 3) ⋮ (2n − 3) nên để (10n − 20) ⋮ (2n − 3) thì 5 ⋮ (2n − 3), tức 2n − 3 ∈ Ư(5) = {1; −1; 5; −5}.<br>• 2n − 3 = 1 → n = 2<br>• 2n − 3 = −1 → n = 1<br>• 2n − 3 = 5 → n = 4<br>• 2n − 3 = −5 → n = −1<br>Vậy <b>n ∈ {−1; 1; 2; 4}</b>.`)])},
+
+/* ===== Đề số 3 (ảnh chụp, đề gốc ghi “ĐỀ 01”) ===== */
+{id:'toan3',short:'Đề số 3',title:'Đề số 3 · Ôn tập cuối kì I',src:'Đề ôn tập cuối kì I (đề gốc ghi “ĐỀ 01”)',dur:90,secs:[
+ {title:'I. Trắc nghiệm một lựa chọn đúng',note:'Chọn một phương án đúng (câu 1 – 12).',pts:3,qs:[
+ dcM(1,'t1','Cho tập A = {2; 3; 4; 5}. Phần tử nào sau đây thuộc tập A?',['1','3','7','8'],'B','Trong các số đã cho, chỉ có <b>3</b> là phần tử của A.'),
+ dcM(2,'t13','Tập hợp các số nguyên kí hiệu là:',['ℕ','ℕ*','ℤ*','ℤ'],'D','Tập hợp các số nguyên kí hiệu là <b>ℤ</b>. (ℕ là tập số tự nhiên, ℕ* là tập số tự nhiên khác 0.)'),
+ dcM(3,'t7','Thứ tự thực hiện các phép tính đối với biểu thức không có dấu ngoặc là:',['Nhân và chia ⇒ Lũy thừa ⇒ Cộng và trừ.','Lũy thừa ⇒ Cộng và trừ ⇒ Nhân và chia.','Cộng và trừ ⇒ Nhân và chia ⇒ Lũy thừa.','Lũy thừa ⇒ Nhân và chia ⇒ Cộng và trừ.'],'D','Biểu thức không có ngoặc: <b>lũy thừa → nhân và chia → cộng và trừ</b>.'),
+ dcM(4,'t5','Bạn Minh có 23 000 đồng dùng để mua bút viết, giá mỗi chiếc bút là 2 000 đồng. Hỏi Minh mua được nhiều nhất bao nhiêu chiếc bút?',['9','10','11','12'],'C','23 000 : 2 000 = 11 (dư 1 000). Số tiền còn dư không đủ mua thêm 1 chiếc → mua được nhiều nhất <b>11 chiếc</b>.'),
+ dcM(5,'t7','Đối với biểu thức có các dấu ngoặc lồng nhau theo cách viết trong SGK, dạng { [ ( ) ] }, thứ tự thực hiện phép tính là:',['{ } → [ ] → ( )','{ } → ( ) → [ ]','( ) → [ ] → { }','[ ] → ( ) → { }'],'C','Làm trong ngoặc tròn trước, rồi đến ngoặc vuông, cuối cùng là ngoặc nhọn: <b>( ) → [ ] → { }</b>.'),
+ dcM(6,'t9','Trong các số 15; 22; 370; 228, số chia hết cho cả 2 và 5 là:',['22','15','370','228'],'C','Số chia hết cho cả 2 và 5 có chữ số tận cùng là <b>0</b> → <b>370</b>.'),
+ dcM(7,'t18','Mỗi góc của tam giác đều có số đo bằng:',['120°','180°','90°','60°'],'D','Tam giác đều có ba góc bằng nhau, mỗi góc bằng <b>60°</b>.'),
+ dcM(8,'t20','Chu vi của hình chữ nhật với độ dài hai cạnh lần lượt là 3 cm, 5 cm là:',['7,5 cm','8 cm','16 cm','20 cm'],'C','C = 2 · (3 + 5) = 2 · 8 = <b>16 (cm)</b>.'),
+ dcM(9,'t8','Số 2 là bội của những số tự nhiên nào?',['1; 2.','0; 1; 2.','1; 2; 4.','2; 4.'],'A','2 chia hết cho 1 và cho 2 nên 2 là bội của <b>1 và 2</b>. 2 không chia hết cho 4; không có phép chia cho 0.'),
+ dcM(10,'t13','Người ta đo nhiệt độ tại Sa Pa trong 4 ngày liên tiếp và thu được kết quả:'+DCF.sapa+'Ngày có nhiệt độ thấp nhất là:',['Thứ hai.','Thứ ba.','Thứ tư.','Thứ năm.'],'C','So sánh: −3 °C < −1 °C < 0 °C < 1 °C → nhiệt độ thấp nhất là −3 °C vào <b>thứ tư</b>.'),
+ dcM(11,'t13','Số đối của (−31) là:',['31','13','−31','−13'],'A','Số đối của −31 là <b>31</b>.'),
+ dcM(12,'t21','Biển báo giao thông nào dưới đây <b>không</b> có trục đối xứng?'+DCF.signs,['Biển 4.','Biển 1.','Biển 3.','Biển 2.'],'C','<b>Biển 3</b> có mũi tên rẽ về một phía nên không có đường thẳng nào chia biển thành hai phần trùng khít. Biển 1, 2, 4 đều có trục đối xứng.')]},
+ {title:'II. Trắc nghiệm Đúng/Sai',note:'Trong mỗi ý a), b), c), d) chọn Đúng hoặc Sai.',pts:2,qs:[
+ ...dcDS('toan3',13,'t13','Cho các số nguyên sau: −2; −11; 8; −35; 0; 12.',[
+  ['Trong các số trên, có 3 số nguyên âm.',1,'Đúng — các số nguyên âm là −2; −11; −35.'],
+  ['Trong các số trên, có 3 số nguyên dương.',0,'Sai — chỉ có 2 số nguyên dương là 8 và 12 (số 0 không phải số nguyên dương).'],
+  ['Các số đối của các số nguyên dương có tổng bằng −20.',1,'Đúng — số đối của 8 và 12 là −8 và −12; (−8) + (−12) = −20.'],
+  ['Sắp xếp số đối của các số đã cho theo thứ tự giảm dần là: 35; 11; 2; 0; −12; −8.',0,'Sai — các số đối là 2; 11; −8; 35; 0; −12. Vì −8 > −12 nên thứ tự giảm dần đúng là 35; 11; 2; 0; −8; −12.']]),
+ ...dcDS('toan3',14,'t18','Cho một tam giác đều có một cạnh bằng 2 cm.',[
+  ['Hai cạnh còn lại của tam giác đều đã cho có độ dài bằng 2 cm.',1,'Đúng — tam giác đều có ba cạnh bằng nhau.'],
+  ['Hình tam giác đều có một góc vuông.',0,'Sai — mỗi góc của tam giác đều bằng 60°, không có góc vuông.'],
+  ['Hình tam giác đều có ba góc bằng nhau.',1,'Đúng — mỗi góc bằng 60°.'],
+  ['Có thể ghép 6 tam giác đều có cạnh bằng 2 cm thành một lục giác đều có cạnh bằng 2 cm.',1,'Đúng — lục giác đều chia được thành 6 tam giác đều chung đỉnh ở tâm.']])]},
+ {title:'III. Trắc nghiệm trả lời ngắn',note:'Chỉ ghi kết quả của từng ý trong câu 15.',pts:2,qs:[
+  {...dcN(15,'t14','Kết quả phép tính: 7 + (−5)',2,'7 + (−5) = 7 − 5 = <b>2</b>.'),sub:'Câu 15 · ý a'},
+  {...dcN(15,'t4','Tìm x, biết: x + 5 = 15',10,'x = 15 − 5 = <b>10</b>.'),sub:'Câu 15 · ý b'},
+  {...dcN(15,'t5','Tính: 11 · 27 + 11 · 73',1100,'11 · 27 + 11 · 73 = 11 · (27 + 73) = 11 · 100 = <b>1 100</b>.'),sub:'Câu 15 · ý c'},
+  {...dcN(15,'t14','Tính: 2036 + (−2025) + 2025 − 10',2026,'(−2025) + 2025 = 0, nên kết quả là 2036 − 10 = <b>2 026</b>.'),sub:'Câu 15 · ý d'}]},
+ {title:'IV. Tự luận',note:'Làm ra giấy, trình bày đầy đủ (câu 16 – 18).',pts:3,qs:[
+ dcW('t12',`<b>Câu 16 (1 điểm).</b> Trong một đợt quyên góp ủng hộ các bạn học sinh bị ảnh hưởng bởi lũ lụt, lớp 6A thu được khoảng từ 320 đến 400 quyển sách. Biết rằng khi xếp số sách đó theo từng bó 15 quyển hay 20 quyển đều vừa đủ. Hỏi lớp 6A quyên góp được bao nhiêu quyển sách?<br><br>
+<b>Câu 17 (1,5 điểm).</b> Một sân bóng đá mini hình chữ nhật có chiều dài 48 m, chiều rộng 25 m.<br>a) Tính chu vi của sân bóng đá đó.<br>b) Người ta muốn rải một lớp cỏ nhân tạo lên toàn bộ mặt sân. Biết giá cỏ là 120 000 đồng/m². Tính tổng số tiền cần để mua cỏ.<br><br>
+<b>Câu 18 (0,5 điểm).</b> Chứng tỏ rằng: B = 1 + 3 + 3${dcSup(2)} + 3${dcSup(3)} + … + 3${dcSup(2023)} + 3${dcSup(2024)} chia hết cho 13.`,[
+  ['Câu 16: lập luận số sách là bội chung của 15 và 20, trong khoảng 320 – 400',.25],
+  ['Câu 16: tính đúng BCNN(15, 20) = 60',.25],
+  ['Câu 16: liệt kê bội của 60 và chọn được 360',.25],
+  ['Câu 16: kết luận lớp 6A quyên góp được 360 quyển',.25],
+  ['Câu 17a: chu vi (48 + 25) · 2 = 146 m',.5],
+  ['Câu 17b: diện tích sân 48 · 25 = 1 200 m²',.5],
+  ['Câu 17b: số tiền 1 200 · 120 000 = 144 000 000 đồng',.5],
+  ['Câu 18: nhóm 3 số hạng liên tiếp (B có 2 025 số hạng)',.25],
+  ['Câu 18: đưa về B = 13 · (…) và kết luận B chia hết cho 13',.25]],
+ `<b>Câu 16.</b> Gọi số sách là x (320 ≤ x ≤ 400). Xếp theo bó 15 quyển hay 20 quyển đều vừa đủ nên x ∈ BC(15, 20).<br>15 = 3 · 5; 20 = 2² · 5 → BCNN(15, 20) = 2² · 3 · 5 = 60.<br>BC(15, 20) = B(60) = {0; 60; 120; 180; 240; 300; 360; 420; …}. Vì 320 ≤ x ≤ 400 nên x = 360.<br>Vậy lớp 6A quyên góp được <b>360 quyển sách</b>.<br><br>
+<b>Câu 17.</b><br>a) Chu vi sân bóng: (48 + 25) · 2 = <b>146 (m)</b>.<br>b) Diện tích mặt sân: 48 · 25 = 1 200 (m²).<br>Số tiền mua cỏ: 1 200 · 120 000 = <b>144 000 000 (đồng)</b>.<br><br>
+<b>Câu 18.</b> B có các số hạng từ 3${dcSup(0)} = 1 đến 3${dcSup(2024)}, tức 2 025 số hạng. Vì 2 025 = 3 · 675 nên ta nhóm 3 số hạng liên tiếp:<br>B = (1 + 3 + 3${dcSup(2)}) + 3${dcSup(3)} · (1 + 3 + 3${dcSup(2)}) + … + 3${dcSup(2022)} · (1 + 3 + 3${dcSup(2)})<br>= 13 + 3${dcSup(3)} · 13 + … + 3${dcSup(2022)} · 13 = 13 · (1 + 3${dcSup(3)} + … + 3${dcSup(2022)}).<br>Vậy <b>B chia hết cho 13</b>.`)]}]}];
+
+/* ----- tiện ích ----- */
+const dcAll=()=>Object.keys(DC).flatMap(s=>DC[s].map(d=>({...d,sid:s})));
+const dcGet=pid=>dcAll().find(d=>d.id===pid);
+const dcBest=pid=>{const p=P();const h=(p.exams||[]).filter(x=>x.s==='dc:'+pid);return h.length?Math.max(...h.map(x=>x.sc)):null};
+function dcStart(pid){const D=dcGet(pid);if(!D)return;const secs=[],qs=[];
+ D.secs.forEach((S0,si)=>{secs.push({title:S0.title,note:S0.note,pts:S0.pts,n:S0.qs.length});S0.qs.forEach(q=>{const c={...q,sec:si,w:S0.pts/S0.qs.length};qs.push(c)})});
+ EX={sid:D.sid,dc:pid,dcShort:D.short,dcTitle:D.title,dur:D.dur,secs,qs,ans:[],flag:[],i:0,t0:Date.now(),end:Date.now()+D.dur*60000,done:false,plays:{},pal:false};go('exam')}
+
+/* ----- danh sách đề của môn ----- */
+S.dcHome=m=>{const s=SUBJECTS.find(x=>x.id===V.sid),L=DC[V.sid]||[];
+ m.innerHTML=`${backBtn()}<div class="lh"><h1>Đề cương ôn tập · ${s.name}</h1></div>
+<div class="card say xin">${goat('wow','')}<div class="bub"><p>Đây là các đề trong <b>đề cương ôn thi học kì I</b> của lớp. Mỗi đề em có thể:</p>
+<ul><li><b>Làm bài ${L[0]?L[0].dur:90} phút</b> như thi thật — chấm điểm phần trắc nghiệm, phần tự luận em tự đánh giá theo biểu điểm.</li><li><b>Xem đề và đáp án</b> — đọc từng câu, bấm để xem đáp án và lời giải chi tiết.</li></ul></div></div>
+<div class="dclist">${L.map(D=>{const b=dcBest(D.id),n=D.secs.reduce((a,x)=>a+x.qs.length,0);return `<div class="card dci"><div class="dch"><span class="dcn">${D.short.replace(/\D+/g,'')}</span><div><h3>${D.title}</h3><small>${D.src} · ${D.dur} phút</small></div></div>
+<ul>${D.secs.map(x=>`<li>${x.title} <span>(${exPt(x.pts)} điểm)</span></li>`).join('')}</ul>${b!=null?`<p class="xbest">Điểm cao nhất: <b>${exPt(b)}</b></p>`:''}
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin:0"><button class="btn sm" data-dcs="${D.id}">✏️ Làm bài ${D.dur} phút</button><button class="btn gh sm" data-dcv="${D.id}">📖 Xem đề và đáp án</button></div></div>`}).join('')}</div>`;
+ $$('[data-dcs]',m).forEach(b=>b.onclick=()=>{SFX.play('pop');dcStart(b.dataset.dcs)});
+ $$('[data-dcv]',m).forEach(b=>b.onclick=()=>{SFX.play('pop');go('dcView',{pid:b.dataset.dcv})})};
+
+/* ----- xem đề và đáp án ----- */
+S.dcView=m=>{const D=dcGet(V.pid);if(!D){back();return}const ab=i=>'ABCD'[i];let lastG=null;
+ const sol=(q,ans)=>`<details class="dca"${V.all?' open':''}><summary>Đáp án và lời giải</summary><div class="sol"><b>Đáp án: ${ans}</b>${q.s?'<br>'+nb(q.s):''}</div></details>`;
+ const one=q=>{let h='';
+  if(q.grp&&q.grp!==lastG)h+=`<div class="dcq"><div class="bqq"><b>Câu ${q.no}.</b> ${nb(q.ctx)}</div>`;
+  const close=q.grp&&q.sub.endsWith('ý d');
+  if(q.grp){lastG=q.grp;h+=`<div class="dcy"><div>${nb(q.q)}</div>${sol(q,q.a===0?'Đúng':'Sai')}</div>`;return h+(close?'</div>':'')}
+  lastG=null;
+  if(q.t==='mc')return h+`<div class="dcq"><div class="bqq"><b>${q.sub}.</b> ${nb(q.q)}</div><ol class="dco">${q.o.map((o,i)=>`<li><b>${ab(i)}.</b> ${nb(o)}</li>`).join('')}</ol>${sol(q,ab(q.a)+'. '+q.o[q.a])}</div>`;
+  if(q.t==='num')return h+`<div class="dcq"><div class="bqq"><b>${q.sub.replace(' · ý ',' ')}${/ý/.test(q.sub)?')':'.'}</b> ${nb(q.q)}</div>${sol(q,fmt(+q.a))}</div>`;
+  return h+`<div class="dcq"><div class="bqq">${nb(q.q)}</div><details class="dca"${V.all?' open':''}><summary>Biểu điểm và lời giải chi tiết</summary><ul class="xckl">${q.ck.map(([t,p])=>`<li>${t} <b>(${exPt(p)}đ)</b></li>`).join('')}</ul><div class="sol">${nb(q.s)}</div></details></div>`};
+ m.innerHTML=`${backBtn('Đề cương')}<div class="lh"><h1>${D.title}</h1></div><p class="dcsrc">${D.src} · Môn ${SUBJECTS.find(x=>x.id===D.sid).name} 6 · ${D.dur} phút</p>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px"><button class="btn sm" id="dcgo">✏️ Làm bài ${D.dur} phút</button><button class="btn gh sm" id="dcall">${V.all?'🙈 Ẩn tất cả đáp án':'👀 Hiện tất cả đáp án'}</button></div>
+${D.secs.map(S0=>`<div class="card dcsec"><h2>${S0.title} <span>(${exPt(S0.pts)} điểm)</span></h2><p class="dcnote">${S0.note}</p>${S0.qs.map(one).join('')}</div>`).join('')}
+<div class="row"><button class="btn" data-back>Quay lại</button></div>`;
+ $('#dcgo',m).onclick=()=>{SFX.play('pop');dcStart(D.id)};
+ $('#dcall',m).onclick=()=>{SFX.play('click');V.all=!V.all;const y=scrollY;render();scrollTo(0,y)}};
+
+/* ----- lối vào ----- */
+const dcEntry=sid=>DC[sid]&&DC[sid].length?`<button class="card xent dcent" data-dch="${sid}"><span class="xi">📚</span><span><b>Đề cương ôn tập</b><br><small>${DC[sid].length} đề trong đề cương của lớp · làm bài tính giờ hoặc xem đáp án</small></span><span class="go">›</span></button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dch]');if(!b)return;SFX.play('pop');go('dcHome',{sid:b.dataset.dch})});
+
 /* ===== init ===== */
 if(P()){touchDay();V={name:'home'}}
 render();
 
-if(location.protocol==='file:')window.__T={LESSONS,OPS,gen,buildSet,toRoman,startPractice,startGame,go,SUBJECTS,genExpr,solveSteps,q:()=>QZ,bossStart,normNum,cleanDB,qKey,EXAM,exBuild,exStart,ex:()=>EX,exOK,XPROB,TTS};
+if(location.protocol==='file:')window.__T={LESSONS,OPS,gen,buildSet,toRoman,startPractice,startGame,go,SUBJECTS,genExpr,solveSteps,q:()=>QZ,bossStart,normNum,cleanDB,qKey,EXAM,exBuild,exStart,ex:()=>EX,exOK,XPROB,TTS,DC,dcStart,dcGet};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
