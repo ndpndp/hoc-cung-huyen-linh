@@ -490,7 +490,7 @@ svg.nl g:focus{outline:none}svg.nl g:focus-visible line{stroke:#2f6fe4;stroke-wi
 @media(max-width:520px){.sg{padding:8px 4px}.sg b{font-size:15px}.sg small{font-size:11px}}
 /* ===== đề cương ===== */
 .dcfig{display:block;width:100%;height:auto;margin:10px auto;color:var(--ink)}
-.dclist{display:grid;gap:14px}
+.dclist{display:grid;gap:14px;margin-top:14px}
 .dci{padding:16px}.dch{display:flex;gap:12px;align-items:center}.dch h3{margin:0;font-size:20px}.dch small{color:var(--mute);font-weight:700;font-size:14px}
 .dcn{flex:none;width:46px;height:46px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;font:800 24px "Baloo 2",Nunito,sans-serif}
 .dci ul{margin:10px 0;padding-left:20px;font-weight:700;font-size:15px}.dci li span{color:var(--mute)}
@@ -503,6 +503,7 @@ svg.nl g:focus{outline:none}svg.nl g:focus-visible line{stroke:#2f6fe4;stroke-wi
 .dca{margin:6px 0 4px}.dca summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:15px;padding:4px 0}.dca .sol{margin-top:6px;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px}.dca .xckl{margin:6px 0}
 .dca table.t,.dcq table.t,.qbox table.t,.xctx table.t{margin:8px 0}
 @media print{.dca summary{display:none}}
+.dcqa .bqq{font-size:17px;font-weight:700;margin:6px 0}.dcqa .sol p{margin:8px 0 4px}.dcqa .sol ul{margin:4px 0;padding-left:20px}.dcqa .sol li{margin:5px 0}.dcqa .btn{margin-top:8px;text-align:left}.dck td:first-child{white-space:nowrap;font-weight:800}
 
 </style></head><body>
 <p style="padding:40px;text-align:center;font:700 18px sans-serif">Đang mở Học cùng Huyền Linh…</p>
@@ -8298,7 +8299,7 @@ function runTour(all,done){
 
 /* ===== Trang hướng dẫn (nút ?) ===== */
 const HSTEPS=[['Học bài','Đọc thẻ kiến thức, thuộc khung Ghi nhớ'],['Kiểm tra nhanh','3 câu cuối phần Học bài'],['Trò chơi','Ôn bài bằng trò chơi'],['Luyện tập','15 câu để nhận tới 3 sao'],['Đấu Sói xám','Thử thách cuối chương']];
-const HFAQ=[['Đề cương ôn tập','Ở trang chủ (hoặc trong trang môn Toán) bấm <b>Đề cương ôn tập</b>: có các đề trong đề cương ôn thi học kì I của lớp. Mỗi đề em có thể <b>làm bài 90 phút</b> như thi thật (phần tự luận làm ra giấy rồi tự chấm theo biểu điểm) hoặc <b>xem đề và đáp án</b> kèm lời giải chi tiết.'],['Môn Lịch sử và Địa lí','Có đủ cả năm: <b>Lịch sử</b> 5 chương (Bài 1 – 20) và <b>Địa lí</b> Bài mở đầu + 7 chương (Bài 1 – 30). Bấm tab để chọn phân môn. Có trò chơi trục thời gian, thế kỉ, toạ độ, tỉ lệ bản đồ, giờ thế giới, biểu đồ khí hậu… Thi thử cuối kì I gồm Lịch sử Bài 1 – 12 và Địa lí Bài mở đầu – Bài 13, có câu Đúng/Sai theo tư liệu và tự luận tự chấm.'],['Môn Khoa học tự nhiên','Có đủ 10 chương (55 bài) của sách KHTN 6. Chương I (Mở đầu: an toàn, kính lúp, kính hiển vi, đo lường) dùng chung — nên học trước. Các chương còn lại chia thành 3 phân môn, bấm để chọn: <b>Hoá học</b> (Chương II–IV), <b>Sinh học</b> (V–VII), <b>Vật lí</b> (VIII–X). Có trò chơi đọc thước, cân, nhiệt kế, mũi tên lực, pha Mặt Trăng, gọi tên bộ phận kính hiển vi và tế bào.'],['Thi thử cuối kì','Ở trang chủ hoặc trang môn học, bấm <b>Thi thử cuối học kì I</b>. Có đề 20 phút và đề 45 phút, mỗi lần là một đề mới; nội dung cả học kì, phần nửa sau kì nhiều câu hơn. Trong lúc thi không có gợi ý; em được chuyển qua lại giữa các câu, bấm 🚩 để đánh dấu, hết giờ bài tự nộp. Nộp xong em xem điểm, phần còn yếu và lời giải. Phần Viết của Ngữ văn em làm ra giấy rồi tự chấm theo bảng tiêu chí; bài nghe Tiếng Anh do máy đọc, nghe tối đa 3 lượt.'],['Điểm XP','Mỗi câu trả lời đúng được cộng điểm. Đúng ngay lần đầu được nhiều điểm hơn.'],['Sao','Mỗi câu đúng ngay được 1 điểm, đúng sau gợi ý được ½ điểm. Luyện tập đạt từ 9/15 điểm được 1 sao, 12 điểm được 2 sao, 14 điểm trở lên được 3 sao.'],['Gợi ý khi sai','Sai lần đầu, dê con gợi ý để em thử lại một lần. Nếu bí, bấm <b>Xem cách giải</b> để xem đáp án và cách làm ngay (câu đó tính là sai). Cuối bài luyện tập, bấm <b>Xem lại lời giải</b> để đọc lại cách làm các câu chưa đúng trước khi làm lượt mới.'],['Ôn câu làm sai','Câu nào em từng làm sai sẽ hiện ở trang chủ để em làm lại cho nhớ.'],['Sổ tay chương','Ở bản đồ chương, gom tất cả điều cần nhớ và bẫy thường gặp của cả chương.'],['Huy hiệu','Học đều mỗi ngày, đạt 3 sao, thắng Sói xám… sẽ nhận huy hiệu.'],['Sao lưu','Bấm vào tên của em → Sao lưu / khôi phục để chuyển tiến độ sang máy khác.']];
+const HFAQ=[['Đề cương ôn tập','Ở trang chủ (hoặc trong trang môn Toán, Khoa học tự nhiên) bấm <b>Đề cương ôn tập</b>. Môn Toán có các đề trong đề cương của lớp, mỗi đề em có thể <b>làm bài 90 phút</b> như thi thật (phần tự luận làm ra giấy rồi tự chấm theo biểu điểm) hoặc <b>xem đề và đáp án</b> kèm lời giải chi tiết. Môn Khoa học tự nhiên có các câu hỏi ôn tập: em tự trả lời trước rồi bấm <b>Xem đáp án</b>.'],['Môn Lịch sử và Địa lí','Có đủ cả năm: <b>Lịch sử</b> 5 chương (Bài 1 – 20) và <b>Địa lí</b> Bài mở đầu + 7 chương (Bài 1 – 30). Bấm tab để chọn phân môn. Có trò chơi trục thời gian, thế kỉ, toạ độ, tỉ lệ bản đồ, giờ thế giới, biểu đồ khí hậu… Thi thử cuối kì I gồm Lịch sử Bài 1 – 12 và Địa lí Bài mở đầu – Bài 13, có câu Đúng/Sai theo tư liệu và tự luận tự chấm.'],['Môn Khoa học tự nhiên','Có đủ 10 chương (55 bài) của sách KHTN 6. Chương I (Mở đầu: an toàn, kính lúp, kính hiển vi, đo lường) dùng chung — nên học trước. Các chương còn lại chia thành 3 phân môn, bấm để chọn: <b>Hoá học</b> (Chương II–IV), <b>Sinh học</b> (V–VII), <b>Vật lí</b> (VIII–X). Có trò chơi đọc thước, cân, nhiệt kế, mũi tên lực, pha Mặt Trăng, gọi tên bộ phận kính hiển vi và tế bào.'],['Thi thử cuối kì','Ở trang chủ hoặc trang môn học, bấm <b>Thi thử cuối học kì I</b>. Có đề 20 phút và đề 45 phút, mỗi lần là một đề mới; nội dung cả học kì, phần nửa sau kì nhiều câu hơn. Trong lúc thi không có gợi ý; em được chuyển qua lại giữa các câu, bấm 🚩 để đánh dấu, hết giờ bài tự nộp. Nộp xong em xem điểm, phần còn yếu và lời giải. Phần Viết của Ngữ văn em làm ra giấy rồi tự chấm theo bảng tiêu chí; bài nghe Tiếng Anh do máy đọc, nghe tối đa 3 lượt.'],['Điểm XP','Mỗi câu trả lời đúng được cộng điểm. Đúng ngay lần đầu được nhiều điểm hơn.'],['Sao','Mỗi câu đúng ngay được 1 điểm, đúng sau gợi ý được ½ điểm. Luyện tập đạt từ 9/15 điểm được 1 sao, 12 điểm được 2 sao, 14 điểm trở lên được 3 sao.'],['Gợi ý khi sai','Sai lần đầu, dê con gợi ý để em thử lại một lần. Nếu bí, bấm <b>Xem cách giải</b> để xem đáp án và cách làm ngay (câu đó tính là sai). Cuối bài luyện tập, bấm <b>Xem lại lời giải</b> để đọc lại cách làm các câu chưa đúng trước khi làm lượt mới.'],['Ôn câu làm sai','Câu nào em từng làm sai sẽ hiện ở trang chủ để em làm lại cho nhớ.'],['Sổ tay chương','Ở bản đồ chương, gom tất cả điều cần nhớ và bẫy thường gặp của cả chương.'],['Huy hiệu','Học đều mỗi ngày, đạt 3 sao, thắng Sói xám… sẽ nhận huy hiệu.'],['Sao lưu','Bấm vào tên của em → Sao lưu / khôi phục để chuyển tiến độ sang máy khác.']];
 function helpModal(){const can=TOURS[V.name]&&(V.name!=='quiz'||(QZ&&QZ.mode!=='boss'&&QZ.mode!=='review'));
  modal(`<h2>Hướng dẫn</h2><p style="margin:0 0 12px;font-weight:700;color:var(--mute)">Học mỗi bài theo 5 bước:</p>
 <div class="hsteps">${HSTEPS.map((s,i)=>`<div class="hs"><span class="n">${i+1}</span><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>
@@ -8396,7 +8397,7 @@ ${due?`<button class="card rev" id="rv">${goat('wow','').replace('<svg','<svg st
 <h2 class="sec">Thi thử cuối học kì I</h2>
 <div class="card xhome"><p>Sắp thi cuối kì? Làm thử một đề <b>20 phút</b> hoặc <b>45 phút</b> để xem em đã sẵn sàng chưa!</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SUBJECTS.filter(s=>EXAM[s.id]&&!s.soon).map(s=>`<button class="btn gh sm" data-xs="${s.id}"><span style="color:${s.color}" aria-hidden="true">●</span> ${s.name}</button>`).join('')}</div></div>
 ${Object.keys(DC).length?`<h2 class="sec">Đề cương ôn tập</h2>
-<div class="card xhome"><p>Các đề trong <b>đề cương ôn thi học kì I</b> của lớp — làm bài tính giờ như thi thật hoặc xem đáp án, lời giải chi tiết.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SUBJECTS.filter(s=>DC[s.id]&&DC[s.id].length).map(s=>`<button class="btn gh sm" data-dch="${s.id}"><span style="color:${s.color}" aria-hidden="true">●</span> ${s.name} <small>(${DC[s.id].length} đề)</small></button>`).join('')}</div></div>`:''}
+<div class="card xhome"><p>Các đề và câu hỏi trong <b>đề cương ôn thi học kì I</b> của lớp, có đáp án chi tiết. Môn Toán có thể làm bài tính giờ như thi thật.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SUBJECTS.filter(s=>DC[s.id]&&DC[s.id].length).map(s=>`<button class="btn gh sm" data-dch="${s.id}"><span style="color:${s.color}" aria-hidden="true">●</span> ${s.name} <small>(${dcQA(s.id)?dcNQ(s.id)+' câu':DC[s.id].length+' đề'})</small></button>`).join('')}</div></div>`:''}
 <h2 class="sec">Huy hiệu</h2>
 <div class="badges">${BADGES.map(b=>`<div class="card bd1 ${p.badges[b.id]?'':'no'}">${medal(b.c,b.g)}<span>${b.name}<small>${b.d}</small></span></div>`).join('')}</div>
 <p class="foot">Nội dung bám theo SGK Toán 6, Ngữ văn 6 (Kết nối tri thức với cuộc sống) và Tiếng Anh 6 Global Success, có bổ sung bài tập mở rộng.</p>`;
@@ -9419,27 +9420,73 @@ DC.toan=[
 <b>Câu 17.</b><br>a) Chu vi sân bóng: (48 + 25) · 2 = <b>146 (m)</b>.<br>b) Diện tích mặt sân: 48 · 25 = 1 200 (m²).<br>Số tiền mua cỏ: 1 200 · 120 000 = <b>144 000 000 (đồng)</b>.<br><br>
 <b>Câu 18.</b> B có các số hạng từ 3${dcSup(0)} = 1 đến 3${dcSup(2024)}, tức 2 025 số hạng. Vì 2 025 = 3 · 675 nên ta nhóm 3 số hạng liên tiếp:<br>B = (1 + 3 + 3${dcSup(2)}) + 3${dcSup(3)} · (1 + 3 + 3${dcSup(2)}) + … + 3${dcSup(2022)} · (1 + 3 + 3${dcSup(2)})<br>= 13 + 3${dcSup(3)} · 13 + … + 3${dcSup(2022)} · 13 = 13 · (1 + 3${dcSup(3)} + … + 3${dcSup(2022)}).<br>Vậy <b>B chia hết cho 13</b>.`)]}]}];
 
+/* ===== KHTN: câu hỏi lí thuyết trong vở của lớp (kind:'qa' — không tính giờ, chỉ xem câu hỏi và đáp án) ===== */
+{const B=(x,y,w,feat,name,end)=>{const h=16*(feat.length+name.length)+12;return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="8" fill="${end?'#fde68a':'var(--card)'}" stroke="currentColor" stroke-width="1.5"/>`+[...feat.map(t=>[t,0]),...name.map(t=>[t,1])].map(([t,b],i)=>`<text x="${x}" y="${y+19+i*16}" text-anchor="middle" font-size="${b?13:12}" ${b?'font-weight="800"':'font-style="italic"'} fill="${end?'#1f2937':'currentColor'}">${t}</text>`).join('')};
+ const E=(x1,y1,x2,y2)=>{const m=y2-10;return `<path d="M${x1} ${y1} V${m} H${x2} V${y2}" fill="none" stroke="currentColor" stroke-width="1.5"/>`};
+ DCF.khoa=`<svg class="dcfig" viewBox="0 0 360 396" style="max-width:440px" role="img" aria-label="Sơ đồ khoá lưỡng phân: thực vật gồm sen (dưới nước) và phượng (trên cạn); động vật gồm chuồn chuồn (không có xương sống), cá chép (có vây), rắn (không có chân), hổ (có bốn chân)">
+${E(180,50,88,72)}${E(180,50,268,72)}${E(88,132,44,154)}${E(88,132,132,154)}${E(268,132,222,154)}${E(268,132,314,154)}${E(314,230,222,252)}${E(314,230,314,252)}${E(314,312,222,334)}${E(314,312,314,334)}
+${B(180,6,250,[],['Sen, phượng, rắn, cá chép,','chuồn chuồn, hổ'])}
+${B(88,72,160,['Có quang hợp','(thực vật)'],['Sen, phượng'])}${B(268,72,180,['Không quang hợp (động vật)'],['Rắn, cá chép,','chuồn chuồn, hổ'])}
+${B(44,154,82,['Sống','dưới nước'],['Cây sen'],1)}${B(132,154,84,['Sống','trên cạn'],['Cây phượng'],1)}${B(222,154,88,['Không có','xương sống'],['Chuồn','chuồn'],1)}${B(314,154,86,['Có','xương sống'],['Rắn, hổ,','cá chép'])}
+${B(222,252,88,['Có vây'],['Cá chép'],1)}${B(314,252,86,['Không','có vây'],['Rắn, hổ'])}
+${B(222,334,88,['Không','có chân'],['Con rắn'],1)}${B(314,334,86,['Có','bốn chân'],['Con hổ'],1)}</svg>`}
+DC.khtn=[{id:'khtn1',kind:'qa',short:'Ôn tập 1',title:'Câu hỏi ôn tập KHTN',src:'Câu hỏi trong vở ôn tập của lớp',qs:[
+ {no:1,lid:'k10',q:'Nêu khái niệm và ví dụ của sự nóng chảy, sự đông đặc, sự ngưng tụ, sự bay hơi.',
+  s:`<ul><li><b>Sự nóng chảy</b>: quá trình chất chuyển từ <b>thể rắn sang thể lỏng</b>.<br>Ví dụ: viên nước đá để ngoài tủ lạnh tan thành nước; nến chảy ra khi bị đun nóng.</li>
+<li><b>Sự đông đặc</b>: quá trình chất chuyển từ <b>thể lỏng sang thể rắn</b>.<br>Ví dụ: nước trong khay ở ngăn đá đông thành nước đá; nến lỏng để nguội cứng lại.</li>
+<li><b>Sự bay hơi</b>: quá trình chất chuyển từ <b>thể lỏng sang thể hơi</b>, xảy ra <b>trên bề mặt</b> chất lỏng.<br>Ví dụ: quần áo ướt phơi một lúc thì khô; nước trên mặt đường cạn dần sau mưa.</li>
+<li><b>Sự ngưng tụ</b>: quá trình chất chuyển từ <b>thể hơi sang thể lỏng</b>.<br>Ví dụ: giọt nước bám bên ngoài cốc nước đá; sương đọng trên lá cây buổi sớm.</li></ul>
+<div class="ex">Mẹo nhớ — hai cặp ngược nhau:<br>Rắn → lỏng: <b>nóng chảy</b><br>Lỏng → rắn: <b>đông đặc</b><br>Lỏng → hơi: <b>bay hơi</b><br>Hơi → lỏng: <b>ngưng tụ</b></div>`},
+ {no:2,lid:'k11',q:'Nêu thành phần và vai trò của không khí. Nêu các biện pháp bảo vệ không khí.',
+  s:`<p><b>a) Thành phần</b> (gần đúng, theo thể tích):</p><ul><li>Khí nitrogen: khoảng <b>78%</b>.</li><li>Khí oxygen: khoảng <b>21%</b>.</li><li>Carbon dioxide, hơi nước và các khí khác: khoảng <b>1%</b>.</li></ul>
+<p><b>b) Vai trò</b>:</p><ul><li>Oxygen cần cho <b>sự hô hấp</b> của người, động vật, thực vật và cho <b>sự cháy</b>.</li><li>Carbon dioxide cần cho <b>sự quang hợp</b> của cây xanh.</li><li>Khi mưa dông có sấm sét, nitrogen chuyển thành chất có lợi cho cây (như phân bón tự nhiên).</li><li>Không khí giúp <b>điều hoà khí hậu</b> và bảo vệ Trái Đất khỏi các thiên thạch.</li></ul>
+<p><b>c) Biện pháp bảo vệ</b>:</p><ul><li>Không xả rác bừa bãi, không đốt rác, rơm rạ.</li><li>Trồng nhiều cây xanh; không chặt phá rừng.</li><li>Đi bộ, đi xe đạp hoặc phương tiện công cộng để giảm khí thải.</li><li>Tiết kiệm điện, dùng năng lượng sạch (gió, mặt trời).</li><li>Nhà máy phải xử lí khí thải trước khi thải ra ngoài.</li></ul>`},
+ {no:3,lid:'k25',q:'Nêu các bậc phân loại sinh vật từ thấp đến cao. Kể tên 5 giới sinh vật và cho ví dụ mỗi giới.',
+  s:`<p><b>a) Các bậc phân loại từ thấp đến cao</b>:</p><div class="ex" style="text-align:center"><b>Loài → Chi (giống) → Họ → Bộ → Lớp → Ngành → Giới</b></div>
+<p><b>b) Năm giới sinh vật</b>:</p><table class="t"><tr><th>Giới</th><th>Ví dụ</th></tr><tr><td><b>Khởi sinh</b></td><td>Vi khuẩn lao, vi khuẩn <i>E. coli</i></td></tr><tr><td><b>Nguyên sinh</b></td><td>Trùng roi xanh, trùng giày</td></tr><tr><td><b>Nấm</b></td><td>Nấm rơm, nấm hương, nấm men</td></tr><tr><td><b>Thực vật</b></td><td>Rêu, dương xỉ, cây phượng, cây sen</td></tr><tr><td><b>Động vật</b></td><td>Cá chép, rắn, chuồn chuồn, hổ</td></tr></table>
+<p>Chú ý: đề hỏi <b>từ thấp đến cao</b> thì bắt đầu từ <b>loài</b>; nếu hỏi từ cao đến thấp thì viết ngược lại, bắt đầu từ <b>giới</b>.</p>`},
+ {no:4,lid:'k26',q:'Xây dựng khoá lưỡng phân để phân loại các sinh vật sau: cây sen, cây phượng, con rắn, con cá chép, con chuồn chuồn, con hổ.',
+  s:`<p>Có nhiều cách làm đúng, miễn là mỗi bước chia thành <b>hai nhóm có đặc điểm đối lập</b>. Dưới đây là <b>một cách làm mẫu</b>.</p>
+<table class="t dck"><tr><th>Bước</th><th>Đặc điểm</th><th>Kết quả</th></tr>
+<tr><td>1a</td><td>Có khả năng quang hợp</td><td>Sang&nbsp;bước&nbsp;2</td></tr><tr><td>1b</td><td>Không có khả năng quang hợp</td><td>Sang&nbsp;bước&nbsp;3</td></tr>
+<tr><td>2a</td><td>Sống dưới nước</td><td><b>Cây sen</b></td></tr><tr><td>2b</td><td>Sống trên cạn</td><td><b>Cây phượng</b></td></tr>
+<tr><td>3a</td><td>Không có xương sống</td><td><b>Con chuồn chuồn</b></td></tr><tr><td>3b</td><td>Có xương sống</td><td>Sang&nbsp;bước&nbsp;4</td></tr>
+<tr><td>4a</td><td>Có vây</td><td><b>Con cá chép</b></td></tr><tr><td>4b</td><td>Không có vây</td><td>Sang&nbsp;bước&nbsp;5</td></tr>
+<tr><td>5a</td><td>Không có chân</td><td><b>Con rắn</b></td></tr><tr><td>5b</td><td>Có bốn chân</td><td><b>Con hổ</b></td></tr></table>
+<p><b>Vẽ thành sơ đồ</b>:</p>${DCF.khoa}`}]}];
+
 /* ----- tiện ích ----- */
 const dcAll=()=>Object.keys(DC).flatMap(s=>DC[s].map(d=>({...d,sid:s})));
 const dcGet=pid=>dcAll().find(d=>d.id===pid);
 const dcBest=pid=>{const p=P();const h=(p.exams||[]).filter(x=>x.s==='dc:'+pid);return h.length?Math.max(...h.map(x=>x.sc)):null};
-function dcStart(pid){const D=dcGet(pid);if(!D)return;const secs=[],qs=[];
+function dcStart(pid){const D=dcGet(pid);if(!D||D.kind==='qa')return;const secs=[],qs=[];
  D.secs.forEach((S0,si)=>{secs.push({title:S0.title,note:S0.note,pts:S0.pts,n:S0.qs.length});S0.qs.forEach(q=>{const c={...q,sec:si,w:S0.pts/S0.qs.length};qs.push(c)})});
  EX={sid:D.sid,dc:pid,dcShort:D.short,dcTitle:D.title,dur:D.dur,secs,qs,ans:[],flag:[],i:0,t0:Date.now(),end:Date.now()+D.dur*60000,done:false,plays:{},pal:false};go('exam')}
 
+const dcQA=sid=>(DC[sid]||[]).length>0&&DC[sid].every(d=>d.kind==='qa');
+const dcNQ=sid=>DC[sid].reduce((a,d)=>a+d.qs.length,0);
 /* ----- danh sách đề của môn ----- */
-S.dcHome=m=>{const s=SUBJECTS.find(x=>x.id===V.sid),L=DC[V.sid]||[];
+S.dcHome=m=>{const s=SUBJECTS.find(x=>x.id===V.sid),L=DC[V.sid]||[],T=L.find(d=>d.kind!=='qa');
  m.innerHTML=`${backBtn()}<div class="lh"><h1>Đề cương ôn tập · ${s.name}</h1></div>
-<div class="card say xin">${goat('wow','')}<div class="bub"><p>Đây là các đề trong <b>đề cương ôn thi học kì I</b> của lớp. Mỗi đề em có thể:</p>
-<ul><li><b>Làm bài ${L[0]?L[0].dur:90} phút</b> như thi thật — chấm điểm phần trắc nghiệm, phần tự luận em tự đánh giá theo biểu điểm.</li><li><b>Xem đề và đáp án</b> — đọc từng câu, bấm để xem đáp án và lời giải chi tiết.</li></ul></div></div>
-<div class="dclist">${L.map(D=>{const b=dcBest(D.id),n=D.secs.reduce((a,x)=>a+x.qs.length,0);return `<div class="card dci"><div class="dch"><span class="dcn">${D.short.replace(/\D+/g,'')}</span><div><h3>${D.title}</h3><small>${D.src} · ${D.dur} phút</small></div></div>
+<div class="card say xin">${goat('wow','')}<div class="bub">${T?`<p>Đây là các đề trong <b>đề cương ôn thi học kì I</b> của lớp. Mỗi đề em có thể:</p>
+<ul><li><b>Làm bài ${T.dur} phút</b> như thi thật — chấm điểm phần trắc nghiệm, phần tự luận em tự đánh giá theo biểu điểm.</li><li><b>Xem đề và đáp án</b> — đọc từng câu, bấm để xem đáp án và lời giải chi tiết.</li></ul>`:'<p>Đây là các <b>câu hỏi ôn tập của lớp</b>. Em thử tự trả lời từng câu (nói to hoặc viết ra giấy), rồi bấm <b>Xem đáp án</b> để so lại nhé!</p>'}</div></div>
+<div class="dclist">${L.map(D=>{if(D.kind==='qa')return `<div class="card dci"><div class="dch"><span class="dcn">${D.short.replace(/\D+/g,'')}</span><div><h3>${D.title}</h3><small>${D.src} · ${D.qs.length} câu</small></div></div>
+<ul>${D.qs.map(q=>`<li>Câu ${q.no}: ${LESSONS[q.lid].node}</li>`).join('')}</ul>
+<div class="row" style="justify-content:flex-start;margin:0"><button class="btn sm" data-dcv="${D.id}">📖 Xem câu hỏi và đáp án</button></div></div>`;const b=dcBest(D.id),n=D.secs.reduce((a,x)=>a+x.qs.length,0);return `<div class="card dci"><div class="dch"><span class="dcn">${D.short.replace(/\D+/g,'')}</span><div><h3>${D.title}</h3><small>${D.src} · ${D.dur} phút</small></div></div>
 <ul>${D.secs.map(x=>`<li>${x.title} <span>(${exPt(x.pts)} điểm)</span></li>`).join('')}</ul>${b!=null?`<p class="xbest">Điểm cao nhất: <b>${exPt(b)}</b></p>`:''}
 <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin:0"><button class="btn sm" data-dcs="${D.id}">✏️ Làm bài ${D.dur} phút</button><button class="btn gh sm" data-dcv="${D.id}">📖 Xem đề và đáp án</button></div></div>`}).join('')}</div>`;
  $$('[data-dcs]',m).forEach(b=>b.onclick=()=>{SFX.play('pop');dcStart(b.dataset.dcs)});
  $$('[data-dcv]',m).forEach(b=>b.onclick=()=>{SFX.play('pop');go('dcView',{pid:b.dataset.dcv})})};
 
 /* ----- xem đề và đáp án ----- */
-S.dcView=m=>{const D=dcGet(V.pid);if(!D){back();return}const ab=i=>'ABCD'[i];let lastG=null;
+S.dcView=m=>{const D=dcGet(V.pid);if(!D){back();return}
+ if(D.kind==='qa'){m.innerHTML=`${backBtn('Đề cương')}<div class="lh"><h1>${D.title}</h1></div><p class="dcsrc">${D.src} · Môn ${SUBJECTS.find(x=>x.id===D.sid).name} 6 · đáp án soạn theo SGK Kết nối tri thức</p>
+<div class="row" style="justify-content:flex-start;margin:0 0 14px"><button class="btn gh sm" id="dcall">${V.all?'🙈 Ẩn tất cả đáp án':'👀 Hiện tất cả đáp án'}</button></div>
+${D.qs.map(q=>`<div class="card dcsec dcqa"><h2>Câu ${q.no}</h2><div class="bqq">${nb(q.q)}</div><details class="dca"${V.all?' open':''}><summary>Xem đáp án</summary><div class="sol">${nb(q.s)}</div></details><button class="btn gh sm" data-dcl="${q.lid}">✏️ Luyện Bài ${LESSONS[q.lid].no}: ${LESSONS[q.lid].node}</button></div>`).join('')}
+<div class="row"><button class="btn" data-back>Quay lại</button></div>`;
+  $('#dcall',m).onclick=()=>{SFX.play('click');V.all=!V.all;const y=scrollY;render();scrollTo(0,y)};
+  $$('[data-dcl]',m).forEach(b=>b.onclick=()=>{SFX.play('pop');go('lesson',{lid:b.dataset.dcl,tab:'prac',ci:0})});return}
+ const ab=i=>'ABCD'[i];let lastG=null;
  const sol=(q,ans)=>`<details class="dca"${V.all?' open':''}><summary>Đáp án và lời giải</summary><div class="sol"><b>Đáp án: ${ans}</b>${q.s?'<br>'+nb(q.s):''}</div></details>`;
  const one=q=>{let h='';
   if(q.grp&&q.grp!==lastG)h+=`<div class="dcq"><div class="bqq"><b>Câu ${q.no}.</b> ${nb(q.ctx)}</div>`;
@@ -9457,7 +9504,7 @@ ${D.secs.map(S0=>`<div class="card dcsec"><h2>${S0.title} <span>(${exPt(S0.pts)}
  $('#dcall',m).onclick=()=>{SFX.play('click');V.all=!V.all;const y=scrollY;render();scrollTo(0,y)}};
 
 /* ----- lối vào ----- */
-const dcEntry=sid=>DC[sid]&&DC[sid].length?`<button class="card xent dcent" data-dch="${sid}"><span class="xi">📚</span><span><b>Đề cương ôn tập</b><br><small>${DC[sid].length} đề trong đề cương của lớp · làm bài tính giờ hoặc xem đáp án</small></span><span class="go">›</span></button>`:'';
+const dcEntry=sid=>DC[sid]&&DC[sid].length?`<button class="card xent dcent" data-dch="${sid}"><span class="xi">📚</span><span><b>Đề cương ôn tập</b><br><small>${dcQA(sid)?dcNQ(sid)+' câu hỏi ôn tập của lớp · có đáp án chi tiết':DC[sid].length+' đề trong đề cương của lớp · làm bài tính giờ hoặc xem đáp án'}</small></span><span class="go">›</span></button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dch]');if(!b)return;SFX.play('pop');go('dcHome',{sid:b.dataset.dch})});
 
 /* ===== init ===== */

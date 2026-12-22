@@ -1,4 +1,4 @@
-const P='hhl-',C=P+'v25';const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const P='hhl-',C=P+'v26';const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
 /* chỉ dọn cache cũ của chính ứng dụng này */
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
