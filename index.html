@@ -551,19 +551,30 @@ function staleQ(q){if(q.t!=='mc'||!Array.isArray(q.o))return false;const o=q.o.m
  return /hình bình hành luôn bằng nhau/.test(q.q)&&/^Chỉ hình chữ nhật/.test(q.s||'')}
 function cleanDB(o){if(!isObj(o)||!Array.isArray(o.profiles))return null;const ids=new Set();const cv=numOr(o.cv,1);
  const profiles=o.profiles.filter(p=>isObj(p)&&typeof p.id==='string'&&/^[\w-]{1,40}$/.test(p.id)&&!ids.has(p.id)&&ids.add(p.id)).map(p=>{try{
-  const les={};if(isObj(p.les))for(const k of Object.keys(p.les)){const l=p.les[k];if(!/^[a-z]\d{1,3}$/.test(k)||!isObj(l))continue;les[k]={learn:l.learn?1:0,best:numOr(l.best),stars:Math.min(3,numOr(l.stars))};if(l.pts!=null)les[k].pts=Math.min(15,numOr(l.pts))}
+  const les={};if(isObj(p.les))for(const k of Object.keys(p.les)){const l=p.les[k];if(!/^[a-z]{1,8}\d{1,3}$/.test(k)||!isObj(l))continue;/* mã bài: t1, k10, ls1, dl30… */les[k]={learn:l.learn?1:0,best:numOr(l.best),stars:Math.min(3,numOr(l.stars))};if(l.pts!=null)les[k].pts=Math.min(15,numOr(l.pts))}
   const obj=x=>{const r={};if(isObj(x))for(const k in x){const v=x[k];if(typeof v==='number'||typeof v==='boolean'||typeof v==='string')r[k]=v}return r};
   return {id:p.id.slice(0,40),name:String(typeof p.name==='string'?p.name:'Bé').trim().slice(0,20)||'Bé',color:/^#[0-9a-f]{3,8}$/i.test(p.color)?p.color:'#ff6b35',
    xp:numOr(p.xp),streak:numOr(p.streak),last:typeof p.last==='string'?p.last.slice(0,10):'',fixed:numOr(p.fixed),
    les,wrong:Array.isArray(p.wrong)?p.wrong.filter(w=>{try{return isObj(w)&&typeof w.k==='string'&&validQ(w.q)&&!(cv<CV&&staleQ(w.q))}catch(e){return false}}).slice(-200):[],
    badges:obj(p.badges),games:obj(p.games),tour:obj(p.tour),
-   exams:Array.isArray(p.exams)?p.exams.filter(x=>isObj(x)&&(/^(toan|van|anh|khtn|lsdl)$/.test(x.s)&&(x.m===20||x.m===45)||/^dc:[a-z0-9]{1,20}$/.test(x.s)&&Number.isInteger(x.m)&&x.m>0&&x.m<=180)&&typeof x.sc==='number'&&x.sc>=0&&x.sc<=10&&typeof x.d==='string').map(x=>({s:x.s,m:x.m,sc:x.sc,d:x.d.slice(0,10)})).slice(-60):[]}}catch(e){return null}}).filter(Boolean);
+   exams:Array.isArray(p.exams)?p.exams.filter(x=>isObj(x)&&(/^[a-z]{2,10}$/.test(x.s)&&(x.m===20||x.m===45)||/^dc:[a-z0-9]{1,20}$/.test(x.s)&&Number.isInteger(x.m)&&x.m>0&&x.m<=180)&&typeof x.sc==='number'&&x.sc>=0&&x.sc<=10&&typeof x.d==='string').map(x=>({s:x.s,m:x.m,sc:x.sc,d:x.d.slice(0,10)})).slice(-60):[]}}catch(e){return null}}).filter(Boolean);
  const set=isObj(o.set)?o.set:{};
  return {v:1,cv:CV,profiles,cur:typeof o.cur==='string'&&profiles.some(p=>p.id===o.cur)?o.cur:null,set:{music:set.music!==false,sfx:set.sfx!==false}}}
 let DB={v:1,cv:CV,profiles:[],cur:null,set:{music:true,sfx:true}};
-try{const s=localStorage.getItem(KEY);if(s){const d=cleanDB(JSON.parse(s));if(d)DB=d}}catch(e){}
+/* nạp tiến độ; nếu bản chính hỏng hoặc mất thì dùng bản dự phòng (chép lại mỗi lần mở app) */
+const KEYB=KEY+'_bak';let LASTRAW=null,saveFail=false;
+const readDB=s=>{try{return s?cleanDB(JSON.parse(s)):null}catch(e){return null}};
+try{const s=localStorage.getItem(KEY),d=readDB(s);if(d){DB=d;LASTRAW=s;if(d.profiles.length)try{localStorage.setItem(KEYB,s)}catch(e){}}else{const b=readDB(localStorage.getItem(KEYB));if(b)DB=b}}catch(e){}
 let saveWarned=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast('Trình duyệt không lưu được tiến độ — hãy dùng chức năng Sao lưu để giữ kết quả.'),50)}}}
+function save(){const s=JSON.stringify(DB);try{try{localStorage.setItem(KEY,s)}catch(e){localStorage.removeItem(KEYB);localStorage.setItem(KEY,s)}LASTRAW=s;saveFail=false}catch(e){saveFail=true;if(!saveWarned){saveWarned=true;setTimeout(()=>toast('Trình duyệt không lưu được tiến độ — hãy dùng chức năng Sao lưu để giữ kết quả.'),50)}}}
+/* mở app ở nhiều tab: nhận tiến độ mới nhất từ tab khác để tab cũ không ghi đè lên */
+function syncDB(){if(saveFail)return;let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(!s||s===LASTRAW)return;const d=readDB(s);if(!d)return;
+ const cur=DB.cur;d.cur=d.profiles.some(p=>p.id===cur)?cur:null;d.set=DB.set;DB=d;LASTRAW=s;
+ if(cur&&!d.cur){$$('.ov').forEach(o=>o.remove());HIST.length=0;V={name:'profiles'};render()}
+ else if(/^(home|subject|profiles)$/.test(V.name)&&!$('.ov')&&!$('.tour')){const y=scrollY;render();scrollTo(0,y)}}
+addEventListener('storage',e=>{if(e.key===KEY)syncDB()});
+addEventListener('pageshow',e=>{if(e.persisted)syncDB()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDB()});
 const P=()=>DB.profiles.find(p=>p.id===DB.cur);
 function newProfile(name,color){return {id:'p'+Date.now().toString(36)+R(10,99),name,color,xp:0,streak:0,last:'',les:{},wrong:[],badges:{},games:{}}}
 function L(lid){const p=P();if(!p.les[lid])p.les[lid]={learn:0,best:0,stars:0};return p.les[lid]}
@@ -8324,12 +8335,12 @@ ${p?`<button class="ib" id="hp" aria-label="Hướng dẫn" title="Hướng dẫ
 ${p?`<button class="chip" id="bp" aria-label="Hồ sơ"><span class="av" style="background:${p.color}">${esc((p.name[0]||'?').toUpperCase())}</span><span class="nm">${esc(p.name)}</span><span class="xpb"><span id="xpv">${p.xp}</span> XP</span></button>`:''}
 </div></header><main id="m"></main>`}
 function bindHdr(){
- $('#hb').onclick=()=>{SFX.play('click');if(V.name==='exam'&&EX&&!EX.done){const q=$('#xq');if(q){q.click();return}}home()};
+ $('#hb').onclick=()=>{SFX.play('click');if(V.name==='exam'&&EX&&!EX.done){const q=$('#xq');if(q){q.click();return}}if(!qLeave(home))home()};
  $('#bm').onclick=e=>{DB.set.music=!DB.set.music;save();DB.set.music?musicOn():musicOff();e.currentTarget.classList.toggle('off',!DB.set.music)};
  $('#bs').onclick=e=>{DB.set.sfx=!DB.set.sfx;save();e.currentTarget.classList.toggle('off',!DB.set.sfx);SFX.play('click')};
  const bp=$('#bp');if(bp)bp.onclick=profileMenu;const hp=$('#hp');if(hp)hp.onclick=()=>{SFX.play('pop');helpModal()}}
 const backBtn=(t='Quay lại')=>`<button class="back" data-back>${ICON.back}${t}</button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){SFX.play('click');back()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){SFX.play('click');if(!qLeave(back))back()}});
 
 /* ===== profiles ===== */
 const avatar=(p,big)=>`<span class="av" style="background:${p.color}">${esc((p.name[0]||'?').toUpperCase())}</span>`;
@@ -8393,7 +8404,7 @@ S.home=m=>{const p=P();const due=dueWrong().length;const st=SUBJECTS.reduce((a,s
 <div class="stats"><div class="card st"><b>${p.xp}</b><span>Điểm XP</span></div><div class="card st"><b>${p.streak}</b><span>Ngày liên tiếp</span></div><div class="card st"><b>${st}</b><span>Ngôi sao</span></div></div></div>
 ${due?`<button class="card rev" id="rv">${goat('wow','').replace('<svg','<svg style="width:60px;height:60px;flex:none"')}<span><b>Ôn câu làm sai</b><br><span style="color:var(--mute);font-weight:700;font-size:15px">Làm lại những câu chưa đúng để nhớ lâu hơn</span></span><span class="num">${due} câu</span></button>`:''}
 <h2 class="sec">Chọn môn học</h2>
-<div class="subs">${SUBJECTS.map(s=>{const n=allLessons(s.id).length,pc=n?Math.round(subjStars(s.id)/(3*n)*100):0;return `<button class="card sub ${s.soon?'lock':''}" data-s="${s.id}"><div class="pic" style="background:${s.color}">${s.glyph}</div><div class="bd"><h3>${s.name}</h3><p>${s.desc}</p>${s.soon?'<span class="tag">Sắp có</span>':`<div class="bar"><i style="width:${pc}%"></i></div>`}</div></button>`}).join('')}</div>
+<div class="subs">${SUBJECTS.map(s=>{const n=allLessons(s.id).length,pc=n?Math.round(subjStars(s.id)/(3*n)*100):0;return `<button class="card sub ${s.soon?'lock':''}" data-s="${s.id}"><div class="pic" style="background:${s.color}">${s.glyph}</div><div class="bd"><h3>${s.name}</h3><p>${s.desc}</p>${s.soon?'<span class="tag">Sắp có</span>':`<div class="bar"><i style="width:${subjStars(s.id)?Math.max(pc,4):0}%"></i></div>`}</div></button>`}).join('')}</div>
 <h2 class="sec">Thi thử cuối học kì I</h2>
 <div class="card xhome"><p>Sắp thi cuối kì? Làm thử một đề <b>20 phút</b> hoặc <b>45 phút</b> để xem em đã sẵn sàng chưa!</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SUBJECTS.filter(s=>EXAM[s.id]&&!s.soon).map(s=>`<button class="btn gh sm" data-xs="${s.id}"><span style="color:${s.color}" aria-hidden="true">●</span> ${s.name}</button>`).join('')}</div></div>
 ${Object.keys(DC).length?`<h2 class="sec">Đề cương ôn tập</h2>
@@ -8510,16 +8521,25 @@ function qCheck(ok,given){const q=QZ.qs[QZ.i],p=P();
  else if(!ok||retry)recordWrong(q)
  save();
  const last=QZ.i===QZ.qs.length-1||(QZ.mode==='boss'&&(QZ.hearts<=0||QZ.hp<=0));
+ if(last)qStore();
  const praise=pick(['Chính xác!','Tuyệt vời!','Đúng rồi!','Giỏi quá!']);
  $('#qf').innerHTML=`<div class="fb ${ok?'r':'w'}">${goat(ok?'happy':'sad','')}<div><h3>${ok?(retry?'Đúng rồi! Lần sau cố gắng đúng ngay từ đầu nhé.':praise):'Chưa đúng rồi'}</h3>${ok?'':`<div style="font-weight:800">Đáp án đúng: ${rightText(q)}</div>`}${solHTML(q,ok)}</div></div><div class="next"><button class="btn ${ok?'ok':'b2'}" id="nq">${last?'Xem kết quả':'Câu tiếp theo'}</button></div>`;
  const nxb=$('#nq');nxb.focus({preventScroll:true});nxb.scrollIntoView({block:'nearest',behavior:'smooth'});
  nxb.onclick=()=>{SFX.play('click');if(last)return qEnd();QZ.i++;QZ.wm='idle';QZ.mood='idle';qRender();$('#qp').scrollIntoView({block:'start',behavior:'smooth'})}}
 /* xem lại các câu sai (và đúng sau gợi ý) của lượt vừa làm */
 function badReview(){const B=QZ.bad||[];modal(`<h2>Xem lại lời giải</h2><p style="margin:0 0 6px;color:var(--mute);font-size:14px">Các câu em làm sai hoặc phải xem gợi ý mới đúng. Đọc kĩ cách giải trước khi làm lượt mới nhé!</p><div class="badl">${B.map((b,i)=>{const q=b.q;return `<div class="bq"><div class="bqh"><span class="n">${i+1}</span>${b.ok?'<span class="tg y">Đúng sau gợi ý</span>':'<span class="tg n0">Sai</span>'}</div><div class="bqq">${nb(q.q)}</div><div class="bqa">Đáp án đúng: <b>${rightText(q)}</b></div>${solHTML(q,false)}</div>`}).join('')}</div><div class="row"><button class="btn" id="bb">Quay lại kết quả</button></div>`,(d,cl)=>{d.classList.add('wide');$('#bb',d).onclick=()=>{cl();QZ.endShow()}})}
+/* lưu sao / huy hiệu ngay khi trả lời xong câu cuối, không đợi bấm “Xem kết quả” */
+function qStore(){QZ.fin=true;const n=QZ.qs.length;
+ if(QZ.mode==='practice'){const pts=QZ.ok-QZ.okRetry/2,r=pts/n,st=r>=.93?3:r>=.8?2:r>=.6?1:0,ls=L(QZ.lid);ls.best=Math.max(ls.best||0,QZ.ok);ls.pts=Math.max(ls.pts||0,pts);ls.stars=Math.max(ls.stars||0,st);QZ.st=st;QZ.pts=pts;save()}
+ if(QZ.mode==='quick'){const ls=L(QZ.lid);QZ.first=!ls.learn;ls.learn=1;save()}
+ if(QZ.mode==='boss'&&QZ.hp<=0)award(QZ.badge)}
+/* đang làm dở mà bấm thoát thì hỏi lại, vì lượt chưa xong không được tính sao */
+function qLeave(out){if(V.name!=='quiz'||!QZ||QZ.fin||!(QZ.mode==='practice'||QZ.mode==='boss')||!(QZ.i||QZ.answered))return false;
+ modal(`${goat('wow','goat')}<h2>Em muốn thoát à?</h2><p>Em đang làm đến câu <b>${QZ.i+1}</b>${QZ.mode==='practice'?'/'+QZ.qs.length:''}. Nếu thoát bây giờ, lượt này <b>không được tính ${QZ.mode==='boss'?'huy hiệu':'sao'}</b> (điểm XP vẫn giữ).</p><div class="row"><button class="btn gh" id="y">Thoát</button><button class="btn" id="n">Làm tiếp</button></div>`,(d,cl)=>{d.querySelector('svg').style.width='100px';$('#n',d).onclick=()=>{SFX.play('click');cl()};$('#y',d).onclick=()=>{cl();QZ.fin=true;out()}});return true}
 function qEnd(){if(QZ.endShow)return QZ.endShow();const n=QZ.qs.length,ok=QZ.ok,p=P();let title,sub,mood='happy',st=0,extra='';
- if(QZ.mode==='practice'){const ok1=ok-QZ.okRetry,pts=ok1+QZ.okRetry/2,r=pts/n;st=r>=.93?3:r>=.8?2:r>=.6?1:0;const ls=L(QZ.lid);ls.best=Math.max(ls.best||0,ok);ls.pts=Math.max(ls.pts||0,pts);ls.stars=Math.max(ls.stars||0,st);award('first');if(st===3)award('star3');save();
+ if(QZ.mode==='practice'){const ok1=ok-QZ.okRetry,pts=QZ.pts;st=QZ.st;award('first');if(st===3)award('star3');save();
   title=st===3?'Xuất sắc!':st===2?'Rất tốt!':st===1?'Khá lắm!':'Cố lên nào!';mood=st?'happy':'sad';sub=`Đúng ngay: <b>${ok1}</b> · đúng sau gợi ý: <b>${QZ.okRetry}</b> · sai: <b>${n-ok}</b><br>Điểm: <b>${String(pts).replace('.',',')}/${n}</b> · +${QZ.xp} XP`;extra=`<p style="font-size:14px;color:var(--mute)">Đúng ngay = 1 điểm · đúng sau gợi ý = ½ điểm. ${st<3?'Cần '+(st===0?'9':st===1?'12':'14')+' điểm để lên '+(st+1)+' sao.':''}</p>`+(st?'':'<p style="font-size:15px">Xem lại phần Học bài rồi thử lại nhé!</p>')}
- if(QZ.mode==='quick'){const ls=L(QZ.lid),first=!ls.learn;ls.learn=1;save();if(first){addXP(20);award('first')}title='Học xong bài rồi!';sub=`Kiểm tra nhanh: đúng <b>${ok}/${n}</b> câu${first?' · thưởng +20 XP':''}`;mood=ok?'happy':'idle';extra=ok<n?'<p style="font-size:15px">Câu nào chưa đúng đã được đưa vào mục <b>Ôn câu làm sai</b>.</p>':''}
+ if(QZ.mode==='quick'){const first=QZ.first;if(first){addXP(20);award('first')}title='Học xong bài rồi!';sub=`Kiểm tra nhanh: đúng <b>${ok}/${n}</b> câu${first?' · thưởng +20 XP':''}`;mood=ok?'happy':'idle';extra=ok<n?'<p style="font-size:15px">Câu nào chưa đúng đã được đưa vào mục <b>Ôn câu làm sai</b>.</p>':''}
  if(QZ.mode==='review'){title='Ôn tập xong!';sub=`Sửa được <b>${ok}/${n}</b> câu · +${QZ.xp} XP`;mood=ok?'happy':'idle'}
  if(QZ.mode==='boss'){const win=QZ.hp<=0;if(win){addXP(100);award(QZ.badge);title='Chiến thắng!';sub=`Dê con đã đánh bại Sói xám! · +${QZ.xp+100} XP`;st=QZ.hearts>=4?3:QZ.hearts>=2?2:1}else{title='Sói xám thắng rồi…';sub=`Em trả lời đúng ${ok} câu. Ôn lại rồi thử lại nhé!`;mood='sad'}}
  const again=QZ.mode==='practice'?()=>startPractice(QZ.lid,1):QZ.mode==='boss'?()=>bossStart(QZ.ch,1):null;
@@ -9509,6 +9529,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* ===== init ===== */
 if(P()){touchDay();V={name:'home'}}
+/* xin trình duyệt không tự xoá dữ liệu khi máy thiếu bộ nhớ */
+try{if(navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent))navigator.storage.persist().catch(()=>{})}catch(e){}
 render();
 
 if(location.protocol==='file:')window.__T={LESSONS,OPS,gen,buildSet,toRoman,startPractice,startGame,go,SUBJECTS,genExpr,solveSteps,q:()=>QZ,bossStart,normNum,cleanDB,qKey,EXAM,exBuild,exStart,ex:()=>EX,exOK,XPROB,TTS,DC,dcStart,dcGet};
